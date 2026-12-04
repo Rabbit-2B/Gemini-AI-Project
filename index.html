@@ -3,116 +3,194 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World - Gemini-AI-Project</title>
-  <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0f172a;
-        --card: #1e293b;
-        --text: #f8fafc;
-        --muted: #94a3b8;
-        --border: #334155;
-        --accent: #3b82f6;
-        --accent-hover: #60a5fa;
-      }
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 24px;
-    }
-    .card {
-      width: 100%;
-      max-width: 480px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-      text-align: center;
-    }
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-    h1 {
-      margin: 0 0 12px;
-      font-size: 32px;
-      letter-spacing: -0.02em;
-    }
-    p {
-      margin: 0 0 24px;
-      color: var(--muted);
-      line-height: 1.6;
-      font-size: 14px;
-    }
-    button {
-      border: none;
-      border-radius: 10px;
-      background: var(--accent);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 10px 20px;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-    button:hover { background: var(--accent-hover); }
-    .meta {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--muted);
-    }
-  </style>
+  <title>NEON ARCHIVE // @whyyoutouzhele 推文信息收集终端</title>
+  <meta name="description" content="赛博朋克风格现代化推特信息收集与归档终端，面向李老师不是你老师（@whyyoutouzhele）推文的检索、分类、批注与本地备份。" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <main class="card">
-    <span class="badge">branch: alpha</span>
-    <h1>Hello, World!</h1>
-    <p>如果你在本地浏览器看到了这个页面，说明 <strong>Gemini-AI-Project</strong> 代码拉取成功。</p>
-    <button id="ping-btn" type="button">点击测试交互 (0)</button>
-    <div class="meta" id="time-info"></div>
-  </main>
+  <div class="app-shell">
+    <!-- Top Telemetry Bar -->
+    <div class="telemetry-bar" aria-label="系统遥测状态栏">
+      <div class="telemetry-group">
+        <span class="telemetry-item">
+          <span class="signal-dot" aria-hidden="true"></span>
+          <span>NODE: ALPHA-LOCAL</span>
+        </span>
+        <span class="telemetry-item">
+          <span class="signal-tag">TARGET // @whyyoutouzhele</span>
+        </span>
+        <span class="telemetry-item">MODE: 静态演示 + 本地归档</span>
+      </div>
+      <div class="telemetry-group">
+        <span class="telemetry-item" id="telemetry-clock">--</span>
+      </div>
+    </div>
 
-  <script>
-    let count = 0;
-    const btn = document.getElementById('ping-btn');
-    const timeInfo = document.getElementById('time-info');
+    <!-- Hero Command Header -->
+    <header class="hero-header">
+      <div>
+        <div class="brand-eyebrow">CYBERNETIC OSINT ARCHIVE // X-FEED TERMINAL</div>
+        <h1 class="hero-title">
+          NEON ARCHIVE 信息收集站
+          <span class="accent-handle">@whyyoutouzhele</span>
+        </h1>
+        <p class="hero-subtitle">
+          面向推特「李老师不是你老师」推文的赛博朋克风信息收录、检索与本地归档终端。当前预置示例数据结构，支持手动收录、批注、Markdown 导出及 JSON 批量导入，后续可无缝接入自动采集脚本。
+        </p>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" id="open-add-modal-btn">+ 收录推文</button>
+        <button type="button" class="btn" id="import-json-btn">导入 JSON</button>
+        <input type="file" id="import-json-input" accept=".json,application/json" hidden />
+        <button type="button" class="btn" id="export-json-btn">导出归档</button>
+        <button type="button" class="btn btn-ghost" id="reset-data-btn" title="恢复内置示例数据">重置示例</button>
+      </div>
+    </header>
 
-    btn.addEventListener('click', () => {
-      count += 1;
-      btn.textContent = `点击测试交互 (${count})`;
-    });
+    <!-- Metrics Strip -->
+    <section class="metrics-strip" aria-label="归档统计概览">
+      <div class="metric-cell">
+        <div class="metric-label">TOTAL ARCHIVED</div>
+        <div class="metric-value" id="metric-total">00</div>
+        <div class="metric-sub">已收录推文总数</div>
+      </div>
+      <div class="metric-cell is-crimson">
+        <div class="metric-label">HIGH PRIORITY</div>
+        <div class="metric-value" id="metric-high">00</div>
+        <div class="metric-sub">高优先级重点事件</div>
+      </div>
+      <div class="metric-cell is-yellow">
+        <div class="metric-label">STARRED SIGNALS</div>
+        <div class="metric-value" id="metric-starred">00</div>
+        <div class="metric-sub">已星标收藏条目</div>
+      </div>
+      <div class="metric-cell is-emerald">
+        <div class="metric-label">TOPIC CHANNELS</div>
+        <div class="metric-value" id="metric-categories">00</div>
+        <div class="metric-sub">覆盖情报分类</div>
+      </div>
+    </section>
 
-    function updateTime() {
-      timeInfo.textContent = `本地时间：${new Date().toLocaleString()}`;
-    }
-    updateTime();
-    setInterval(updateTime, 1000);
-  </script>
+    <!-- Control & Filter Bar -->
+    <section class="control-bar" aria-label="检索与筛选控制栏">
+      <div class="control-row-top">
+        <div class="search-wrap">
+          <span class="search-prefix">&gt;_</span>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="检索关键词、标签、地区、ID 或批注..."
+            autocomplete="off"
+          />
+          <span class="search-kbd">/</span>
+        </div>
+
+        <select id="region-select" class="select-input" aria-label="按地区筛选">
+          <option value="全部地区">全部地区</option>
+        </select>
+
+        <select id="sort-select" class="select-input" aria-label="排序方式">
+          <option value="newest">最新发布优先</option>
+          <option value="oldest">最早发布优先</option>
+          <option value="priority">优先级优先</option>
+          <option value="engagement">互动热度优先</option>
+        </select>
+
+        <div class="view-toggle" role="group" aria-label="切换视图模式">
+          <button type="button" id="view-grid-btn" class="view-btn active">GRID</button>
+          <button type="button" id="view-timeline-btn" class="view-btn">TIMELINE</button>
+        </div>
+      </div>
+
+      <div class="control-row-tags">
+        <div class="category-strip" id="category-strip"></div>
+        <button type="button" id="star-filter-btn" class="star-filter-btn">★ 仅看收藏</button>
+      </div>
+    </section>
+
+    <!-- Main Workspace: Feed + Detail Inspector -->
+    <main class="workspace-grid">
+      <section class="feed-container" id="feed-container" aria-label="推文归档列表"></section>
+
+      <aside class="inspector-panel" id="inspector-panel" aria-label="推文详情检视面板">
+        <div class="inspector-header">
+          <span class="inspector-label">SIGNAL INSPECTOR // 详情面板</span>
+          <button type="button" class="btn btn-ghost inspector-close-mobile" id="inspector-close-mobile">关闭</button>
+        </div>
+        <div id="inspector-content"></div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Add Tweet Modal -->
+  <div class="modal-backdrop" id="add-modal" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 class="modal-title" id="add-modal-title">NEW SIGNAL // 手动收录推文</h2>
+        <button type="button" class="btn btn-ghost" id="close-add-modal-btn">ESC</button>
+      </div>
+
+      <form id="add-tweet-form">
+        <div class="form-grid">
+          <div class="form-full">
+            <label class="field-label" for="input-title">标题 / 摘要 *</label>
+            <input type="text" id="input-title" class="field-input" placeholder="简明概括推文核心事件" required />
+          </div>
+
+          <div class="form-full">
+            <label class="field-label" for="input-content">推文正文 *</label>
+            <textarea id="input-content" class="field-textarea" placeholder="粘贴 @whyyoutouzhele 推文正文内容..." required></textarea>
+          </div>
+
+          <div>
+            <label class="field-label" for="input-category">分类频道</label>
+            <select id="input-category" class="field-input">
+              <option value="社会民生">社会民生</option>
+              <option value="热点追踪">热点追踪</option>
+              <option value="行业财经">行业财经</option>
+              <option value="政策观察">政策观察</option>
+              <option value="网友投稿">网友投稿</option>
+              <option value="科技网络">科技网络</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="field-label" for="input-region">关联地区</label>
+            <input type="text" id="input-region" class="field-input" placeholder="如：华东 / 北京 / 全国" />
+          </div>
+
+          <div>
+            <label class="field-label" for="input-priority">优先级</label>
+            <select id="input-priority" class="field-input">
+              <option value="high">高优先级 (HIGH)</option>
+              <option value="medium" selected>中优先级 (MEDIUM)</option>
+              <option value="normal">常规归档 (NORMAL)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="field-label" for="input-tags">标签（逗号分隔）</label>
+            <input type="text" id="input-tags" class="field-input" placeholder="如：热点, 后续更新, 现场" />
+          </div>
+
+          <div class="form-full">
+            <label class="field-label" for="input-url">原推文链接 (X / Twitter URL)</label>
+            <input type="url" id="input-url" class="field-input" placeholder="https://x.com/whyyoutouzhele/status/..." />
+          </div>
+        </div>
+
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" id="cancel-add-btn">取消</button>
+          <button type="submit" class="btn btn-primary">写入归档库</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
 </body>
 </html>
