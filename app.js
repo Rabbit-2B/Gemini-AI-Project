@@ -1,5 +1,5 @@
 (() => {
-  const STORAGE_KEY = 'kairos_wire_archive_v4';
+  const STORAGE_KEY = 'kairos_wire_archive_v5';
 
   const FALLBACK_TWEETS = [
     {
@@ -12,16 +12,16 @@
       priority: 'high',
       isDemo: true,
       title: '【示例归档】多地早高峰地铁客流预警与临时限流通报汇总',
-      content: '这是一条用于展示完整文章与视频播放模式的示例推文归档。\n\n【事件背景】\n早高峰时段多条轨道交通换乘站发布大客流预警，部分站外采取分批限流措施。现场投稿者拍摄并上传了站外排队视频，排队时间约 15–25 分钟。\n\n【视频归档说明】\n李老师的推文中大量包含网友投稿的现场短视频。真实采集时，本地下载脚本（如 yt-dlp）会将原视频保存到 ./media/ 目录并写入 JSON；点开文章即可直接离线播放，不怕原帖被删或链接失效。',
+      content: '这是一条包含真实本地 MP4 视频与配图的示例推文归档。\n\n【事件背景】\n早高峰时段多条轨道交通换乘站发布大客流预警，部分站外采取分批限流措施。现场投稿者拍摄并上传了站外排队视频，排队时间约 15–25 分钟。\n\n【视频归档说明】\n李老师的推文中大量包含网友投稿的现场短视频。真实采集时，本地下载脚本（如 yt-dlp）会将原视频保存到 ./media/ 目录并写入 JSON；点开文章即可直接离线播放，不怕原帖被删或链接失效。',
       tags: ['公共交通', '城市运行', '含视频投稿'],
       media: [
-        { type: 'video', url: 'demo://stream-01', duration: '00:38', caption: '现场限流排队视频快照（示例播放器 · 支持点击播放与拖拽进度）' },
-        { type: 'image', url: 'demo://img-01', caption: '站内客流公告截图' }
+        { type: 'video', url: './media/demo-subway.mp4', poster: './media/subway-scene.jpg', duration: '00:04', caption: '地铁站外早高峰限流排队实拍视频（H.264 MP4 示例）' },
+        { type: 'image', url: './media/subway-scene.jpg', caption: '站外排队现场画面' }
       ],
       metrics: { replies: 412, reposts: 1280, likes: 5840 },
       sourceUrl: 'https://x.com/whyyoutouzhele',
       starred: true,
-      note: '示例批注：含现场短视频与公告截图，可通过左侧「▶ 含视频推文」快速筛选。'
+      note: '示例批注：含现场短视频与截图，可通过左侧「▶ 含视频推文」快速筛选。'
     },
     {
       id: 'DEMO-20261203-02',
@@ -36,8 +36,7 @@
       content: '示例长文内容：用于演示事件持续追踪与文章点开阅读体验。\n\n【网友投稿摘录】\n1. 多位在校学生反映夜间断电时间提前后，期末复习与实验数据处理受到影响；\n2. 校方后勤处随后在校园公告栏发布了补充说明，表示将在指定自习室延长供电至次日凌晨。\n\n【追踪记录】\n你可以在下方批注框中记录后续进展或补充关联链接，也可以直接按键盘 ← / → 切换上一篇或下一篇文章。',
       tags: ['校园动态', '后续更新', '舆情记录'],
       media: [
-        { type: 'image', url: 'demo://img-02', caption: '后勤处补充通知截图' },
-        { type: 'image', url: 'demo://img-03', caption: '自习室开放时段说明' }
+        { type: 'image', url: './media/campus-notice.jpg', caption: '宿舍楼道公告栏现场照片' }
       ],
       metrics: { replies: 685, reposts: 1920, likes: 8310 },
       sourceUrl: 'https://x.com/whyyoutouzhele',
@@ -54,10 +53,10 @@
       priority: 'medium',
       isDemo: true,
       title: '【示例归档】外卖与即时配送平台算法抽成调整一线骑手反馈',
-      content: '示例长文内容：演示包含长视频访谈的行业观察归档。\n\n【一线反馈整理】\n多名配送员在社交平台发布自拍视频与近期单价明细，午高峰短途单补贴有所回落，而恶劣天气补贴触发门槛提高。\n\n【本地测试视频播放】\n你可以点击左侧「+ 录入新推文」，在表单底部直接选择电脑里的任意 .mp4 / .mov 本地视频文件，立即测试真实视频在文章页中的播放效果。',
+      content: '示例长文内容：演示包含视频访谈的行业观察归档。\n\n【一线反馈整理】\n多名配送员在社交平台发布视频与近期单价明细，午高峰短途单补贴有所回落，而恶劣天气补贴触发门槛提高。\n\n【本地测试视频播放】\n你可以点击左侧「+ 录入新推文」，在表单底部直接选择电脑里的任意 .mp4 / .mov 本地视频文件，立即测试自己视频在文章页中的播放效果。',
       tags: ['灵活用工', '平台经济', '含视频投稿'],
       media: [
-        { type: 'video', url: 'demo://stream-02', duration: '01:14', caption: '配送站点一线骑手自述片段（示例播放器）' }
+        { type: 'video', url: './media/demo-riders.mp4', poster: './media/riders-scene.jpg', duration: '00:04', caption: '夜间路口外卖骑手聚集反馈片段（H.264 MP4 示例）' }
       ],
       metrics: { replies: 328, reposts: 940, likes: 4210 },
       sourceUrl: 'https://x.com/whyyoutouzhele',
@@ -76,9 +75,7 @@
       title: '【示例归档】地方公共服务数字平台实名认证流程变更整理',
       content: '示例长文内容：展示政策与公共服务类信息的结构化归档格式。\n\n【变更要点】\n多地政务 App 与小程序近期升级了人脸核验与多因素认证流程，部分老年群体线下代办窗口新增了辅助核验通道。\n\n【本地导出】\n在文章阅读界面点击「复制 Markdown」即可将当前文章整理成标准 Markdown 文档，方便粘贴到 Obsidian / Notion 等本地知识库。',
       tags: ['数字政务', '隐私合规', '政策解读'],
-      media: [
-        { type: 'image', url: 'demo://img-04', caption: '流程变更对比图' }
-      ],
+      media: [],
       metrics: { replies: 219, reposts: 760, likes: 3150 },
       sourceUrl: 'https://x.com/whyyoutouzhele',
       starred: false,
@@ -94,11 +91,11 @@
       priority: 'normal',
       isDemo: true,
       title: '【示例归档】冬季极端降温天气下部分社区供暖实测记录',
-      content: '示例长文内容：展示多附件（视频 + 多图）混合推文归档。\n\n【现场投稿汇总】\n寒潮过境期间，多位网友上传了室内温度计实拍视频与物业群通知截图。其中老旧小区顶楼与边户温差问题较为集中。\n\n【自动归档建议】\n因为 X 原视频链接带有效期且可能因原帖删除失效，后续接入采集脚本时建议把视频直接下载到本地硬盘的 media/ 文件夹，本前端会直接读取本地路径播放。',
+      content: '示例长文内容：展示视频 + 图片混合推文归档。\n\n【现场投稿汇总】\n寒潮过境期间，多位网友上传了现场视频与通知照片。\n\n【自动归档建议】\n因为 X 原视频链接带有效期且可能因原帖删除失效，后续接入采集脚本时建议把视频直接下载到本地硬盘的 media/ 文件夹，本前端会直接读取本地路径播放。',
       tags: ['民生保障', '极端天气', '含视频投稿'],
       media: [
-        { type: 'video', url: 'demo://stream-03', duration: '00:24', caption: '室内温度计实拍短视频（示例播放器）' },
-        { type: 'image', url: 'demo://img-05', caption: '物业通知截图' }
+        { type: 'video', url: './media/demo-subway.mp4', poster: './media/subway-scene.jpg', duration: '00:04', caption: '现场实拍回传片段（示例 MP4）' },
+        { type: 'image', url: './media/riders-scene.jpg', caption: '晚间现场环境配图' }
       ],
       metrics: { replies: 154, reposts: 430, likes: 1890 },
       sourceUrl: 'https://x.com/whyyoutouzhele',
@@ -513,13 +510,14 @@
             `;
           }
 
+          const posterAttr = v.poster ? `poster="${esc(v.poster)}"` : '';
           return `
             <div class="video-card">
               <div class="video-card-head">
                 <span><strong>▶ VIDEO_0${i + 1}</strong> · LOCAL / DIRECT MP4 STREAM</span>
                 <span>${esc(v.duration || 'HTML5 VIDEO')}</span>
               </div>
-              <video class="native-video" controls playsinline preload="metadata" src="${esc(v.url)}"></video>
+              <video class="native-video" controls loop playsinline preload="metadata" ${posterAttr} src="${esc(v.url)}"></video>
               <div class="video-caption">
                 <span>${esc(v.caption || '推文视频附件')}</span>
                 <a class="stage-link" href="${esc(v.url)}" download style="margin-left:0;">↓ 下载视频文件</a>
