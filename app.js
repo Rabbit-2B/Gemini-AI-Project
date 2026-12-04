@@ -1,5 +1,5 @@
 (() => {
-  const STORAGE_KEY = 'kairos_wire_archive_v3';
+  const STORAGE_KEY = 'kairos_wire_archive_v4';
 
   const FALLBACK_TWEETS = [
     {
@@ -12,13 +12,16 @@
       priority: 'high',
       isDemo: true,
       title: '【示例归档】多地早高峰地铁客流预警与临时限流通报汇总',
-      content: '这是一条用于展示完整文章阅读模式的示例推文归档。\n\n【事件背景】\n早高峰时段多条轨道交通换乘站发布大客流预警，部分站外采取分批限流措施。现场投稿者反馈站外排队时间约 15–25 分钟，站内广播循环提示乘客错峰出行。\n\n【归档说明】\n真实接入推文数据后，点开任意文章即可完整查看长文正文、分段投稿摘录、附件快照数量以及原帖链接，避免在窄栏里挤着阅读。',
-      tags: ['公共交通', '城市运行', '网友投稿'],
-      mediaCount: 3,
+      content: '这是一条用于展示完整文章与视频播放模式的示例推文归档。\n\n【事件背景】\n早高峰时段多条轨道交通换乘站发布大客流预警，部分站外采取分批限流措施。现场投稿者拍摄并上传了站外排队视频，排队时间约 15–25 分钟。\n\n【视频归档说明】\n李老师的推文中大量包含网友投稿的现场短视频。真实采集时，本地下载脚本（如 yt-dlp）会将原视频保存到 ./media/ 目录并写入 JSON；点开文章即可直接离线播放，不怕原帖被删或链接失效。',
+      tags: ['公共交通', '城市运行', '含视频投稿'],
+      media: [
+        { type: 'video', url: 'demo://stream-01', duration: '00:38', caption: '现场限流排队视频快照（示例播放器 · 支持点击播放与拖拽进度）' },
+        { type: 'image', url: 'demo://img-01', caption: '站内客流公告截图' }
+      ],
       metrics: { replies: 412, reposts: 1280, likes: 5840 },
       sourceUrl: 'https://x.com/whyyoutouzhele',
       starred: true,
-      note: '示例批注：可用于追踪同类城市基础设施运营动态，后续支持接入 RSSHub 自动抓取。'
+      note: '示例批注：含现场短视频与公告截图，可通过左侧「▶ 含视频推文」快速筛选。'
     },
     {
       id: 'DEMO-20261203-02',
@@ -32,7 +35,10 @@
       title: '【示例归档】高校宿舍用电管理新规引发讨论的后续进展',
       content: '示例长文内容：用于演示事件持续追踪与文章点开阅读体验。\n\n【网友投稿摘录】\n1. 多位在校学生反映夜间断电时间提前后，期末复习与实验数据处理受到影响；\n2. 校方后勤处随后在校园公告栏发布了补充说明，表示将在指定自习室延长供电至次日凌晨。\n\n【追踪记录】\n你可以在下方批注框中记录后续进展或补充关联链接，也可以直接按键盘 ← / → 切换上一篇或下一篇文章。',
       tags: ['校园动态', '后续更新', '舆情记录'],
-      mediaCount: 2,
+      media: [
+        { type: 'image', url: 'demo://img-02', caption: '后勤处补充通知截图' },
+        { type: 'image', url: 'demo://img-03', caption: '自习室开放时段说明' }
+      ],
       metrics: { replies: 685, reposts: 1920, likes: 8310 },
       sourceUrl: 'https://x.com/whyyoutouzhele',
       starred: true,
@@ -48,9 +54,11 @@
       priority: 'medium',
       isDemo: true,
       title: '【示例归档】外卖与即时配送平台算法抽成调整一线骑手反馈',
-      content: '示例长文内容：演示行业观察类信息归档。\n\n【一线反馈整理】\n多名配送员在社交平台晒出近期单价明细，午高峰短途单补贴有所回落，而恶劣天气补贴触发门槛提高。部分站点骑手自发整理了不同时段收益对比表。\n\n【使用提示】\n点击左上角「+ 录入新推文」即可随时手动归档一条新推文，也可以通过「导入 JSON」批量导入外部抓取的数据。',
-      tags: ['灵活用工', '平台经济', '一线反馈'],
-      mediaCount: 4,
+      content: '示例长文内容：演示包含长视频访谈的行业观察归档。\n\n【一线反馈整理】\n多名配送员在社交平台发布自拍视频与近期单价明细，午高峰短途单补贴有所回落，而恶劣天气补贴触发门槛提高。\n\n【本地测试视频播放】\n你可以点击左侧「+ 录入新推文」，在表单底部直接选择电脑里的任意 .mp4 / .mov 本地视频文件，立即测试真实视频在文章页中的播放效果。',
+      tags: ['灵活用工', '平台经济', '含视频投稿'],
+      media: [
+        { type: 'video', url: 'demo://stream-02', duration: '01:14', caption: '配送站点一线骑手自述片段（示例播放器）' }
+      ],
       metrics: { replies: 328, reposts: 940, likes: 4210 },
       sourceUrl: 'https://x.com/whyyoutouzhele',
       starred: false,
@@ -68,7 +76,9 @@
       title: '【示例归档】地方公共服务数字平台实名认证流程变更整理',
       content: '示例长文内容：展示政策与公共服务类信息的结构化归档格式。\n\n【变更要点】\n多地政务 App 与小程序近期升级了人脸核验与多因素认证流程，部分老年群体线下代办窗口新增了辅助核验通道。\n\n【本地导出】\n在文章阅读界面点击「复制 Markdown」即可将当前文章整理成标准 Markdown 文档，方便粘贴到 Obsidian / Notion 等本地知识库。',
       tags: ['数字政务', '隐私合规', '政策解读'],
-      mediaCount: 1,
+      media: [
+        { type: 'image', url: 'demo://img-04', caption: '流程变更对比图' }
+      ],
       metrics: { replies: 219, reposts: 760, likes: 3150 },
       sourceUrl: 'https://x.com/whyyoutouzhele',
       starred: false,
@@ -84,9 +94,12 @@
       priority: 'normal',
       isDemo: true,
       title: '【示例归档】冬季极端降温天气下部分社区供暖实测记录',
-      content: '示例长文内容：展示多媒体附件计数、地区标签与时间格式化展示。\n\n【现场投稿汇总】\n寒潮过境期间，多位网友上传了家中室温实测照片与物业群通知截图。其中老旧小区顶楼与边户温差问题较为集中。\n\n【扩展能力】\n未来如果部署本地后端（Node / Python），点开文章后可直接预览本地缓存的推文原图与视频快照，防止原链接失效。',
-      tags: ['民生保障', '极端天气', '现场记录'],
-      mediaCount: 5,
+      content: '示例长文内容：展示多附件（视频 + 多图）混合推文归档。\n\n【现场投稿汇总】\n寒潮过境期间，多位网友上传了室内温度计实拍视频与物业群通知截图。其中老旧小区顶楼与边户温差问题较为集中。\n\n【自动归档建议】\n因为 X 原视频链接带有效期且可能因原帖删除失效，后续接入采集脚本时建议把视频直接下载到本地硬盘的 media/ 文件夹，本前端会直接读取本地路径播放。',
+      tags: ['民生保障', '极端天气', '含视频投稿'],
+      media: [
+        { type: 'video', url: 'demo://stream-03', duration: '00:24', caption: '室内温度计实拍短视频（示例播放器）' },
+        { type: 'image', url: 'demo://img-05', caption: '物业通知截图' }
+      ],
       metrics: { replies: 154, reposts: 430, likes: 1890 },
       sourceUrl: 'https://x.com/whyyoutouzhele',
       starred: false,
@@ -102,9 +115,9 @@
       priority: 'normal',
       isDemo: true,
       title: '【示例归档】开源信息归档与去中心化镜像工具讨论摘录',
-      content: '示例长文内容：展示科技与网络主题归档。\n\n【技术方案摘录】\n社区开发者对比了几种轻量级信息归档方式：静态 JSON 快照 + 本地浏览器查看、RSSHub 自托管订阅、以及 SQLite 全文索引方案。\n\n【当前架构】\n本站点目前采用纯静态前端 + LocalStorage 本地持久化设计，在 MacBook / Windows 本地无需任何复杂配置即可直接打开浏览。',
+      content: '示例长文内容：展示纯文本归档条目。\n\n【技术方案摘录】\n社区开发者对比了几种轻量级信息归档方式：yt-dlp 音视频抓取 + 静态 JSON 快照、RSSHub 自托管订阅、以及 SQLite 全文索引方案。\n\n【当前架构】\n本站点目前采用纯静态前端 + LocalStorage 本地持久化设计，在 MacBook / Windows 本地无需任何复杂配置即可直接打开浏览。',
       tags: ['信息归档', '开源工具', '数据备份'],
-      mediaCount: 0,
+      media: [],
       metrics: { replies: 98, reposts: 520, likes: 2470 },
       sourceUrl: 'https://x.com/whyyoutouzhele',
       starred: true,
@@ -119,7 +132,8 @@
     channel: '全部信号',
     search: '',
     region: '全部地区',
-    sortBy: 'newest'
+    sortBy: 'newest',
+    pendingBlobMediaUrl: ''
   };
 
   const els = {
@@ -128,6 +142,7 @@
     channelList: document.getElementById('channel-list'),
     telTotal: document.getElementById('tel-total'),
     telHigh: document.getElementById('tel-high'),
+    telVideo: document.getElementById('tel-video'),
     telStarred: document.getElementById('tel-starred'),
     searchInput: document.getElementById('search-input'),
     regionSelect: document.getElementById('region-select'),
@@ -142,6 +157,9 @@
     closeAddModalBtn: document.getElementById('close-add-modal-btn'),
     cancelAddBtn: document.getElementById('cancel-add-btn'),
     addForm: document.getElementById('add-tweet-form'),
+    mediaTypeInput: document.getElementById('input-media-type'),
+    mediaFileInput: document.getElementById('input-media-file'),
+    mediaUrlInput: document.getElementById('input-media-url'),
     exportBtn: document.getElementById('export-json-btn'),
     importInput: document.getElementById('import-json-input'),
     importTriggerBtn: document.getElementById('import-json-btn'),
@@ -150,6 +168,12 @@
   };
 
   let toastTimer = null;
+  let activeDemoLoops = [];
+
+  function stopDemoLoops() {
+    activeDemoLoops.forEach(stop => stop());
+    activeDemoLoops = [];
+  }
 
   function showToast(msg) {
     els.toast.textContent = `> ${msg}`;
@@ -185,9 +209,48 @@
     return String(num);
   }
 
+  function parseDurationSec(dur) {
+    if (!dur || typeof dur !== 'string') return 30;
+    const parts = dur.split(':').map(Number);
+    if (parts.length === 2 && !parts.some(Number.isNaN)) return Math.max(5, parts[0] * 60 + parts[1]);
+    return 30;
+  }
+
+  function fmtSeconds(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+  }
+
+  function getMedia(item) {
+    if (Array.isArray(item.media)) return item.media;
+    const count = Number(item.mediaCount || 0);
+    return Array.from({ length: count }, (_, i) => ({
+      type: 'image',
+      url: `demo://legacy-${i + 1}`,
+      caption: `归档媒体附件 #${i + 1}`
+    }));
+  }
+
+  function hasVideo(item) {
+    return getMedia(item).some(m => m.type === 'video');
+  }
+
+  function getVideoBadgeHtml(item) {
+    const videos = getMedia(item).filter(m => m.type === 'video');
+    if (!videos.length) return '';
+    const dur = videos[0].duration ? ` ${esc(videos[0].duration)}` : '';
+    return `<span class="video-badge">▶ VIDEO${dur}</span>`;
+  }
+
   function saveState() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.tweets));
+      const serializable = state.tweets.map(t => ({
+        ...t,
+        media: getMedia(t).map(m => ({ ...m }))
+      }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(serializable));
     } catch {
       // ignore quota errors
     }
@@ -224,6 +287,7 @@
     state.tweets = FALLBACK_TWEETS.map(item => ({
       ...item,
       tags: [...item.tags],
+      media: item.media.map(m => ({ ...m })),
       metrics: { ...item.metrics }
     }));
     saveState();
@@ -234,6 +298,8 @@
     const list = state.tweets.filter(t => {
       if (state.channel === '__STARRED__') {
         if (!t.starred) return false;
+      } else if (state.channel === '__VIDEO__') {
+        if (!hasVideo(t)) return false;
       } else if (state.channel !== '全部信号' && t.category !== state.channel) {
         return false;
       }
@@ -262,6 +328,7 @@
   }
 
   function copyMarkdown(item) {
+    const mediaLines = getMedia(item).map((m, i) => `- 附件 ${i + 1} (${m.type}): ${m.caption || ''} ${m.url}`);
     const md = [
       `### ${item.title}`,
       `- **来源**：${item.author || '李老师不是你老师'} (${item.handle || '@whyyoutouzhele'})`,
@@ -269,6 +336,7 @@
       `- **频道 / 地区**：${item.category} / ${item.region || '未分区'}`,
       `- **标签**：${(item.tags || []).map(t => `#${t}`).join(' ')}`,
       `- **原链**：${item.sourceUrl || 'https://x.com/whyyoutouzhele'}`,
+      ...mediaLines,
       '',
       item.content,
       item.note ? `\n> 批注：${item.note}` : ''
@@ -280,6 +348,210 @@
     );
   }
 
+  function initDemoPlayers(container, item) {
+    stopDemoLoops();
+    const players = container.querySelectorAll('[data-demo-player]');
+    players.forEach((box, idx) => {
+      const canvas = box.querySelector('canvas');
+      const overlayBtn = box.querySelector('.demo-overlay-btn');
+      const playBtn = box.querySelector('.demo-play-btn');
+      const scrubber = box.querySelector('.demo-scrubber');
+      const timeLabel = box.querySelector('.demo-timecode');
+      const durationSec = parseDurationSec(box.dataset.duration || '00:32');
+
+      let playing = false;
+      let elapsed = 0;
+      let lastTs = 0;
+      let rafId = null;
+
+      const ctx = canvas.getContext('2d');
+
+      function drawFrame() {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.fillStyle = '#05070c';
+        ctx.fillRect(0, 0, w, h);
+
+        // Subtle telemetry scan grid
+        ctx.strokeStyle = 'rgba(0, 255, 157, 0.08)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < w; x += 48) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, h);
+          ctx.stroke();
+        }
+        for (let y = 0; y < h; y += 36) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+
+        // Animated audio/signal waveform
+        ctx.strokeStyle = playing ? '#00ff9d' : '#ffb800';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        const phase = elapsed * 4.5 + idx * 1.7;
+        for (let x = 24; x < w - 24; x += 6) {
+          const amp = playing ? (18 + Math.sin(x * 0.03 + phase) * 22) : 6;
+          const y = h * 0.56 + Math.sin(x * 0.055 + phase) * amp * Math.cos(x * 0.015);
+          if (x === 24) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // HUD corner reticles
+        ctx.strokeStyle = '#ff3b1f';
+        ctx.lineWidth = 2;
+        const m = 14;
+        const len = 18;
+        ctx.beginPath();
+        ctx.moveTo(m, m + len); ctx.lineTo(m, m); ctx.lineTo(m + len, m);
+        ctx.moveTo(w - m - len, m); ctx.lineTo(w - m, m); ctx.lineTo(w - m, m + len);
+        ctx.moveTo(m, h - m - len); ctx.lineTo(m, h - m); ctx.lineTo(m + len, h - m);
+        ctx.moveTo(w - m - len, h - m); ctx.lineTo(w - m, h - m); ctx.lineTo(w - m, h - m - len);
+        ctx.stroke();
+
+        // HUD text
+        ctx.fillStyle = playing ? '#00ff9d' : '#ffb800';
+        ctx.font = 'bold 13px monospace';
+        ctx.fillText(playing ? '● PLAYBACK // DEMO STREAM' : '❚❚ PAUSED // DEMO STREAM', 26, 36);
+
+        ctx.fillStyle = '#f3efe6';
+        ctx.font = '13px monospace';
+        ctx.fillText(`${item.id} · CLIP_0${idx + 1}.MP4`, 26, 58);
+
+        ctx.fillStyle = '#9fb0c4';
+        ctx.font = '12px sans-serif';
+        ctx.fillText('真实接入后：本地采集脚本下载 MP4 至 ./media/，此处直接调用原生播放器硬解播放', 26, h - 24);
+      }
+
+      function syncUi() {
+        scrubber.value = String((elapsed / durationSec) * 100);
+        timeLabel.textContent = `${fmtSeconds(elapsed)} / ${fmtSeconds(durationSec)}`;
+        playBtn.textContent = playing ? '❚❚ 暂停' : '▶ 播放';
+        overlayBtn.classList.toggle('hidden', playing);
+        drawFrame();
+      }
+
+      function loop(ts) {
+        if (!playing) return;
+        if (!lastTs) lastTs = ts;
+        const dt = (ts - lastTs) / 1000;
+        lastTs = ts;
+        elapsed += dt;
+        if (elapsed >= durationSec) {
+          elapsed = 0;
+          playing = false;
+          syncUi();
+          return;
+        }
+        syncUi();
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function togglePlay() {
+        playing = !playing;
+        lastTs = 0;
+        if (playing) {
+          rafId = requestAnimationFrame(loop);
+        } else if (rafId) {
+          cancelAnimationFrame(rafId);
+        }
+        syncUi();
+      }
+
+      box.querySelector('.demo-viewport').addEventListener('click', togglePlay);
+      playBtn.addEventListener('click', togglePlay);
+      scrubber.addEventListener('input', e => {
+        elapsed = (Number(e.target.value) / 100) * durationSec;
+        syncUi();
+      });
+
+      syncUi();
+      activeDemoLoops.push(() => {
+        playing = false;
+        if (rafId) cancelAnimationFrame(rafId);
+      });
+    });
+  }
+
+  function renderReaderMediaHtml(item) {
+    const media = getMedia(item);
+    if (!media.length) return '';
+
+    const videos = media.filter(m => m.type === 'video');
+    const images = media.filter(m => m.type !== 'video');
+
+    const videosHtml = videos.length
+      ? `<div class="video-theater">${videos.map((v, i) => {
+          const isDemoStream = String(v.url || '').startsWith('demo://');
+          if (isDemoStream) {
+            return `
+              <div class="video-card" data-demo-player data-duration="${esc(v.duration || '00:32')}">
+                <div class="video-card-head">
+                  <span><strong>▶ VIDEO_0${i + 1}</strong> · ${esc(v.duration || '00:32')} · DEMO STREAM</span>
+                  <span>本地接入后自动播放 ./media/*.mp4</span>
+                </div>
+                <div class="demo-player">
+                  <div class="demo-viewport" title="点击播放/暂停示例视频">
+                    <canvas class="demo-canvas" width="760" height="360"></canvas>
+                    <button type="button" class="demo-overlay-btn" aria-label="播放示例视频">▶</button>
+                  </div>
+                  <div class="demo-controls">
+                    <button type="button" class="demo-play-btn">▶ 播放</button>
+                    <input type="range" class="demo-scrubber" min="0" max="100" value="0" aria-label="播放进度" />
+                    <span class="demo-timecode">00:00 / ${esc(v.duration || '00:32')}</span>
+                  </div>
+                </div>
+                <div class="video-caption">
+                  <span>${esc(v.caption || '推文附带视频')}</span>
+                  <span style="font-family:var(--font-mono); font-size:11.5px; color:var(--ink-muted);">可用左侧「+ 录入新推文」选本地 MP4 实测</span>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="video-card">
+              <div class="video-card-head">
+                <span><strong>▶ VIDEO_0${i + 1}</strong> · LOCAL / DIRECT MP4 STREAM</span>
+                <span>${esc(v.duration || 'HTML5 VIDEO')}</span>
+              </div>
+              <video class="native-video" controls playsinline preload="metadata" src="${esc(v.url)}"></video>
+              <div class="video-caption">
+                <span>${esc(v.caption || '推文视频附件')}</span>
+                <a class="stage-link" href="${esc(v.url)}" download style="margin-left:0;">↓ 下载视频文件</a>
+              </div>
+            </div>
+          `;
+        }).join('')}</div>`
+      : '';
+
+    const imagesHtml = images.length
+      ? `<div class="reader-media-grid">${images.map((img, i) => {
+          const isDemoImg = String(img.url || '').startsWith('demo://');
+          if (isDemoImg) {
+            return `
+              <div class="reader-media-slot">
+                <strong>ARCHIVE_IMG_${String(i + 1).padStart(2, '0')}</strong>
+                <span>${esc(img.caption || '推文配图快照（接入采集脚本后直接显示原图）')}</span>
+              </div>
+            `;
+          }
+          return `
+            <div class="reader-media-slot">
+              <img class="reader-media-img" src="${esc(img.url)}" alt="${esc(img.caption || '推文配图')}" loading="lazy" />
+              <span>${esc(img.caption || `配图 #${i + 1}`)}</span>
+            </div>
+          `;
+        }).join('')}</div>`
+      : '';
+
+    return videosHtml + imagesHtml;
+  }
+
   function openArticleReader(id) {
     if (id) state.selectedId = id;
     state.readerOpen = true;
@@ -289,6 +561,7 @@
   }
 
   function closeArticleReader() {
+    stopDemoLoops();
     state.readerOpen = false;
     document.body.style.overflow = '';
     els.articleReader.classList.remove('open');
@@ -296,6 +569,7 @@
 
   function renderArticleReader() {
     if (!state.readerOpen) {
+      stopDemoLoops();
       els.articleReader.classList.remove('open');
       return;
     }
@@ -314,20 +588,13 @@
     }
 
     const priorityLabel = { high: 'HIGH · 重点追踪', medium: 'MEDIUM · 常规关注', normal: 'NORMAL · 普通归档' }[item.priority] || 'NORMAL';
-    const mediaHtml = item.mediaCount > 0
-      ? `<div class="reader-media-grid">${Array.from({ length: item.mediaCount }, (_, i) => `
-          <div class="reader-media-slot">
-            <strong>ARCHIVE_MEDIA_${String(i + 1).padStart(2, '0')}</strong>
-            <span>推文附带媒体占位（本地部署后端后可自动缓存原图/视频）</span>
-          </div>
-        `).join('')}</div>`
-      : '';
 
     els.readerShell.innerHTML = `
       <div class="reader-topbar">
         <div class="reader-nav-group">
           <button type="button" class="btn" id="reader-back-btn">← 返回列表</button>
           <span class="reader-id-badge">DISPATCH // ${esc(item.id)}</span>
+          ${getVideoBadgeHtml(item)}
         </div>
         <div class="reader-nav-group">
           <button type="button" class="btn btn-subtle" id="reader-prev-btn">← 上一篇</button>
@@ -356,7 +623,7 @@
         <h1 class="reader-title">${esc(item.title)}</h1>
         <div class="reader-body">${esc(item.content)}</div>
 
-        ${mediaHtml}
+        ${renderReaderMediaHtml(item)}
 
         <div class="stage-tags" style="margin-bottom:18px;">
           ${(item.tags || []).map(tag => `<span class="wire-tag">#${esc(tag)}</span>`).join('')}
@@ -389,6 +656,8 @@
 
     els.articleReader.classList.add('open');
     els.articleReader.scrollTop = 0;
+
+    initDemoPlayers(els.readerShell, item);
 
     document.getElementById('reader-back-btn').addEventListener('click', closeArticleReader);
     document.getElementById('reader-esc-btn').addEventListener('click', closeArticleReader);
@@ -425,21 +694,24 @@
   function renderRail() {
     const total = state.tweets.length;
     const high = state.tweets.filter(t => t.priority === 'high').length;
+    const videos = state.tweets.filter(t => hasVideo(t)).length;
     const starred = state.tweets.filter(t => t.starred).length;
 
     els.telTotal.textContent = String(total).padStart(2, '0');
     els.telHigh.textContent = String(high).padStart(2, '0');
+    els.telVideo.textContent = String(videos).padStart(2, '0');
     els.telStarred.textContent = String(starred).padStart(2, '0');
 
     const categories = Array.from(new Set(state.tweets.map(t => t.category)));
     const items = [
-      { key: '全部信号', label: '全部信号', count: total, star: false },
-      { key: '__STARRED__', label: '★ 星标收藏', count: starred, star: true },
+      { key: '全部信号', label: '全部信号', count: total, cls: '' },
+      { key: '__VIDEO__', label: '▶ 含视频推文', count: videos, cls: 'video-channel' },
+      { key: '__STARRED__', label: '★ 星标收藏', count: starred, cls: 'star-channel' },
       ...categories.map(cat => ({
         key: cat,
         label: cat,
         count: state.tweets.filter(t => t.category === cat).length,
-        star: false
+        cls: ''
       }))
     ];
 
@@ -450,7 +722,7 @@
     els.channelList.innerHTML = items.map(item => `
       <button
         type="button"
-        class="channel-btn ${item.star ? 'star-channel' : ''} ${state.channel === item.key ? 'active' : ''}"
+        class="channel-btn ${item.cls} ${state.channel === item.key ? 'active' : ''}"
         data-channel="${esc(item.key)}"
       >
         <span>${esc(item.label)}</span>
@@ -458,7 +730,9 @@
       </button>
     `).join('');
 
-    const channelDisplay = state.channel === '__STARRED__' ? '★ 星标收藏' : state.channel;
+    const channelDisplay =
+      state.channel === '__STARRED__' ? '★ 星标收藏' :
+      state.channel === '__VIDEO__' ? '▶ 含视频推文' : state.channel;
     els.activeChannelLabel.textContent = `CHANNEL: ${channelDisplay}`;
 
     const regions = ['全部地区', ...Array.from(new Set(state.tweets.map(t => t.region).filter(Boolean)))];
@@ -489,6 +763,7 @@
     }
 
     const item = filtered[activeIdx];
+    const mediaList = getMedia(item);
     const indexStr = String(activeIdx + 1).padStart(2, '0');
     const priorityClass = item.priority === 'high' ? 'high' : item.priority === 'medium' ? 'medium' : '';
     const priorityLabel = { high: 'HIGH', medium: 'MID', normal: 'NORM' }[item.priority] || 'NORM';
@@ -508,12 +783,13 @@
           <div class="stage-kicker">
             <span class="kicker-cat">${esc(item.category)}</span>
             <span class="kicker-region">${esc(item.region || '未分区')}</span>
+            ${getVideoBadgeHtml(item)}
             <span>${esc(item.id)}</span>
             <span>${esc(fmtDate(item.publishedAt))}</span>
-            ${item.mediaCount ? `<span>MEDIA ×${item.mediaCount}</span>` : ''}
+            ${mediaList.length ? `<span>MEDIA ×${mediaList.length}</span>` : ''}
           </div>
 
-          <h2 class="stage-headline" id="stage-open-headline" title="点击点开阅读全文">${esc(item.title)}</h2>
+          <h2 class="stage-headline" id="stage-open-headline" title="点击点开阅读全文与播放视频">${esc(item.title)}</h2>
           <p class="stage-body">${esc(item.content)}</p>
 
           <div class="stage-tags">
@@ -521,7 +797,7 @@
           </div>
 
           <div class="stage-toolbar">
-            <button type="button" class="btn btn-akira" id="stage-open-reader-btn">点开阅读全文 ↗</button>
+            <button type="button" class="btn btn-akira" id="stage-open-reader-btn">${hasVideo(item) ? '▶ 点开看全文与视频' : '点开阅读全文 ↗'}</button>
             <button type="button" class="btn ${item.starred ? 'btn-phosphor' : ''}" id="stage-star-btn">
               ${item.starred ? '★ 已收藏' : '☆ 加入收藏'}
             </button>
@@ -575,7 +851,7 @@
         <div class="row-time">${esc(fmtShortDate(t.publishedAt))}</div>
         <div class="row-cat">${esc(t.category)}</div>
         <div class="row-main">
-          <div class="row-headline">${esc(t.title)}</div>
+          <div class="row-headline">${getVideoBadgeHtml(t)} ${esc(t.title)}</div>
           <div class="row-sub">${esc(t.region || '全国')} · ${esc(t.content.replace(/\n+/g, ' '))}</div>
         </div>
         <div class="row-metrics">RT ${fmtNum(t.metrics?.reposts)} · ❤ ${fmtNum(t.metrics?.likes)}</div>
@@ -600,6 +876,8 @@
   }
 
   function openModal() {
+    state.pendingBlobMediaUrl = '';
+    els.mediaFileInput.value = '';
     els.addModal.classList.add('open');
     document.getElementById('input-title').focus();
   }
@@ -661,6 +939,19 @@
       if (e.target === els.addModal) closeModal();
     });
 
+    els.mediaFileInput.addEventListener('change', e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      state.pendingBlobMediaUrl = URL.createObjectURL(file);
+      if (file.type.startsWith('video/')) {
+        els.mediaTypeInput.value = 'video';
+      } else if (file.type.startsWith('image/')) {
+        els.mediaTypeInput.value = 'image';
+      }
+      els.mediaUrlInput.value = `./media/${file.name}`;
+      showToast(`已载入本地文件：${file.name}（当前会话可直接播放）`);
+    });
+
     els.addForm.addEventListener('submit', e => {
       e.preventDefault();
       const title = document.getElementById('input-title').value.trim();
@@ -670,6 +961,19 @@
       const now = new Date();
       const id = `WIRE-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(now.getTime()).slice(-4)}`;
       const tagsRaw = document.getElementById('input-tags').value.trim();
+
+      const mediaType = els.mediaTypeInput.value;
+      const typedMediaUrl = els.mediaUrlInput.value.trim();
+      const resolvedUrl = state.pendingBlobMediaUrl || typedMediaUrl;
+      const media = [];
+      if (mediaType !== 'none' && resolvedUrl) {
+        media.push({
+          type: mediaType,
+          url: resolvedUrl,
+          duration: mediaType === 'video' ? 'LOCAL' : undefined,
+          caption: state.pendingBlobMediaUrl ? `本地测试媒体（${typedMediaUrl}）` : typedMediaUrl
+        });
+      }
 
       state.tweets.unshift({
         id,
@@ -682,8 +986,8 @@
         isDemo: false,
         title,
         content,
-        tags: tagsRaw ? tagsRaw.split(/[,，\s]+/).filter(Boolean) : ['手动收录'],
-        mediaCount: 0,
+        tags: tagsRaw ? tagsRaw.split(/[,，\s]+/).filter(Boolean) : (mediaType === 'video' ? ['手动收录', '含视频'] : ['手动收录']),
+        media,
         metrics: { replies: 0, reposts: 0, likes: 0 },
         sourceUrl: document.getElementById('input-url').value.trim() || 'https://x.com/whyyoutouzhele',
         starred: false,
@@ -692,6 +996,7 @@
 
       state.channel = '全部信号';
       state.selectedId = id;
+      state.pendingBlobMediaUrl = '';
       saveState();
       els.addForm.reset();
       closeModal();
@@ -743,6 +1048,7 @@
             title: x.title || (x.content ? x.content.slice(0, 32) : '未命名推文'),
             content: x.content || '',
             tags: Array.isArray(x.tags) ? x.tags : ['导入归档'],
+            media: Array.isArray(x.media) ? x.media : [],
             mediaCount: Number(x.mediaCount || 0),
             metrics: x.metrics || { replies: 0, reposts: 0, likes: 0 },
             sourceUrl: x.sourceUrl || 'https://x.com/whyyoutouzhele',
@@ -764,7 +1070,12 @@
 
     els.resetDataBtn.addEventListener('click', () => {
       localStorage.removeItem(STORAGE_KEY);
-      state.tweets = FALLBACK_TWEETS.map(item => ({ ...item, tags: [...item.tags], metrics: { ...item.metrics } }));
+      state.tweets = FALLBACK_TWEETS.map(item => ({
+        ...item,
+        tags: [...item.tags],
+        media: item.media.map(m => ({ ...m })),
+        metrics: { ...item.metrics }
+      }));
       state.channel = '全部信号';
       state.region = '全部地区';
       state.search = '';

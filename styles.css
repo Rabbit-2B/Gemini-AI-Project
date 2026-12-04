@@ -180,6 +180,15 @@ body {
   color: var(--phosphor);
 }
 
+.channel-btn.video-channel.active {
+  background: rgba(255, 184, 0, 0.14);
+  border-left-color: var(--amber);
+}
+
+.channel-btn.video-channel.active .channel-count {
+  color: var(--amber);
+}
+
 /* Telemetry Readout inside Rail (replaces giant KPI cards) */
 .rail-telemetry {
   padding: 14px 18px;
@@ -209,6 +218,10 @@ body {
 
 .telemetry-line .val-green {
   color: var(--phosphor);
+}
+
+.telemetry-line .val-amber {
+  color: var(--amber);
 }
 
 .rail-actions {
@@ -960,15 +973,160 @@ body {
   margin: 0 0 22px;
 }
 
+.video-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  background: rgba(255, 184, 0, 0.14);
+  border: 1px solid rgba(255, 184, 0, 0.45);
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.video-theater {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.video-card {
+  background: var(--bg-void);
+  border: 1px solid var(--line-mid);
+  border-left: 3px solid var(--amber);
+  overflow: hidden;
+}
+
+.video-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #0b0d12;
+  border-bottom: 1px solid var(--line-dim);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.video-card-head strong {
+  color: var(--amber);
+}
+
+.native-video {
+  display: block;
+  width: 100%;
+  max-height: 460px;
+  background: #000000;
+}
+
+.demo-player {
+  display: flex;
+  flex-direction: column;
+  background: #05070a;
+}
+
+.demo-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 360px;
+  background: #040609;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.demo-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.demo-overlay-btn {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 64px;
+  height: 64px;
+  border: 2px solid var(--amber);
+  background: rgba(8, 9, 12, 0.78);
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 22px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform var(--ease), background var(--ease);
+}
+
+.demo-overlay-btn:hover {
+  transform: scale(1.06);
+  background: rgba(255, 184, 0, 0.16);
+}
+
+.demo-overlay-btn.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.demo-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  background: #0b0d12;
+  border-top: 1px solid var(--line-dim);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-body);
+}
+
+.demo-play-btn {
+  border: 1px solid var(--amber);
+  background: transparent;
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 3px 10px;
+  cursor: pointer;
+}
+
+.demo-play-btn:hover {
+  background: rgba(255, 184, 0, 0.14);
+}
+
+.demo-scrubber {
+  flex: 1;
+  accent-color: var(--amber);
+  cursor: pointer;
+}
+
+.video-caption {
+  padding: 9px 12px;
+  font-size: 12.5px;
+  color: var(--ink-body);
+  border-top: 1px solid var(--line-dim);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .reader-media-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: 10px;
   margin-bottom: 22px;
 }
 
 .reader-media-slot {
-  padding: 14px 12px;
+  padding: 12px;
   background: var(--bg-void);
   border: 1px dashed var(--line-mid);
   font-family: var(--font-mono);
@@ -982,6 +1140,13 @@ body {
 .reader-media-slot strong {
   color: var(--phosphor);
   font-size: 12px;
+}
+
+.reader-media-img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border: 1px solid var(--line-dim);
 }
 
 .reader-stats-bar {

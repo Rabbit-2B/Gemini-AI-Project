@@ -25,8 +25,8 @@
       <div class="rail-telemetry" aria-label="归档摘要">
         <div class="telemetry-line"><span>TOTAL SIGNALS</span><strong id="tel-total">00</strong></div>
         <div class="telemetry-line"><span>HIGH PRIORITY</span><strong class="val-red" id="tel-high">00</strong></div>
+        <div class="telemetry-line"><span>VIDEO SIGNALS</span><strong class="val-amber" id="tel-video">00</strong></div>
         <div class="telemetry-line"><span>STARRED</span><strong class="val-green" id="tel-starred">00</strong></div>
-        <div class="telemetry-line"><span>MODE</span><strong>DEMO + LOCAL</strong></div>
       </div>
 
       <div class="rail-actions">
@@ -67,7 +67,7 @@
       <!-- Lower Zone: High-Density Cyberpunk Wire Stream -->
       <main class="wire-section" aria-label="推文电报流列表">
         <div class="wire-header">
-          <h2 class="wire-title">INCOMING WIRE // <strong id="wire-count-label">0 条信号</strong>（点击任意文章即可点开阅读全文）</h2>
+          <h2 class="wire-title">INCOMING WIRE // <strong id="wire-count-label">0 条信号</strong>（点击任意文章即可点开阅读全文与视频）</h2>
           <div class="wire-controls">
             <select id="region-select" class="select-box" aria-label="按地区筛选">
               <option value="全部地区">全部地区</option>
@@ -134,6 +134,22 @@
           <div>
             <label class="field-label" for="input-tags">标签（逗号分隔）</label>
             <input type="text" id="input-tags" class="input-box" placeholder="例如：现场, 后续更新" />
+          </div>
+          <div>
+            <label class="field-label" for="input-media-type">附带媒体类型</label>
+            <select id="input-media-type" class="select-box">
+              <option value="none">无媒体</option>
+              <option value="video">视频 (MP4 / WebM / MOV)</option>
+              <option value="image">图片 (PNG / JPG / WebP)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="input-media-file">选择本地视频/图片测试</label>
+            <input type="file" id="input-media-file" accept="video/*,image/*" class="input-box" style="padding:5px 8px; font-size:12px;" />
+          </div>
+          <div class="form-full">
+            <label class="field-label" for="input-media-url">媒体路径或直链（本地如 ./media/clip.mp4，或直链）</label>
+            <input type="text" id="input-media-url" class="input-box" placeholder="./media/example.mp4 或 https://..." />
           </div>
           <div class="form-full">
             <label class="field-label" for="input-url">原推文链接</label>
