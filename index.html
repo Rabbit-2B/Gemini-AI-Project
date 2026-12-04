@@ -67,7 +67,7 @@
       <!-- Lower Zone: High-Density Cyberpunk Wire Stream -->
       <main class="wire-section" aria-label="推文电报流列表">
         <div class="wire-header">
-          <h2 class="wire-title">INCOMING WIRE // <strong id="wire-count-label">0 条信号</strong>（点击任意行锁定至上方大屏，支持 ← / → 切换）</h2>
+          <h2 class="wire-title">INCOMING WIRE // <strong id="wire-count-label">0 条信号</strong>（点击任意文章即可点开阅读全文）</h2>
           <div class="wire-controls">
             <select id="region-select" class="select-box" aria-label="按地区筛选">
               <option value="全部地区">全部地区</option>
@@ -84,6 +84,11 @@
         <div class="wire-list" id="wire-list"></div>
       </main>
     </div>
+  </div>
+
+  <!-- Full Article Reader Overlay -->
+  <div class="reader-backdrop" id="article-reader" role="dialog" aria-modal="true" aria-label="文章全文阅读界面">
+    <div class="reader-shell" id="reader-shell"></div>
   </div>
 
   <!-- Add Tweet Modal -->

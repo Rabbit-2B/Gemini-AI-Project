@@ -1,5 +1,5 @@
 (() => {
-  const STORAGE_KEY = 'kairos_wire_archive_v2';
+  const STORAGE_KEY = 'kairos_wire_archive_v3';
 
   const FALLBACK_TWEETS = [
     {
@@ -12,7 +12,7 @@
       priority: 'high',
       isDemo: true,
       title: '【示例归档】多地早高峰地铁客流预警与临时限流通报汇总',
-      content: '这是一条用于展示界面排版与归档结构的示例推文。真实接入后，这里会展示推文完整正文、投稿背景与时间戳记录。上方焦点阅读区让你无需挤压在窄侧栏里就能舒适读完长文，下方电报流则方便快速扫视全部归档条目。',
+      content: '这是一条用于展示完整文章阅读模式的示例推文归档。\n\n【事件背景】\n早高峰时段多条轨道交通换乘站发布大客流预警，部分站外采取分批限流措施。现场投稿者反馈站外排队时间约 15–25 分钟，站内广播循环提示乘客错峰出行。\n\n【归档说明】\n真实接入推文数据后，点开任意文章即可完整查看长文正文、分段投稿摘录、附件快照数量以及原帖链接，避免在窄栏里挤着阅读。',
       tags: ['公共交通', '城市运行', '网友投稿'],
       mediaCount: 3,
       metrics: { replies: 412, reposts: 1280, likes: 5840 },
@@ -30,7 +30,7 @@
       priority: 'high',
       isDemo: true,
       title: '【示例归档】高校宿舍用电管理新规引发讨论的后续进展',
-      content: '示例内容：用于演示事件持续追踪。你可以在右侧批注栏直接补充后续进展，或点击「复制 Markdown」一键归档到 Obsidian / Notion 等本地知识库，支持键盘 ← / → 快速切换上一条或下一条推文。',
+      content: '示例长文内容：用于演示事件持续追踪与文章点开阅读体验。\n\n【网友投稿摘录】\n1. 多位在校学生反映夜间断电时间提前后，期末复习与实验数据处理受到影响；\n2. 校方后勤处随后在校园公告栏发布了补充说明，表示将在指定自习室延长供电至次日凌晨。\n\n【追踪记录】\n你可以在下方批注框中记录后续进展或补充关联链接，也可以直接按键盘 ← / → 切换上一篇或下一篇文章。',
       tags: ['校园动态', '后续更新', '舆情记录'],
       mediaCount: 2,
       metrics: { replies: 685, reposts: 1920, likes: 8310 },
@@ -48,7 +48,7 @@
       priority: 'medium',
       isDemo: true,
       title: '【示例归档】外卖与即时配送平台算法抽成调整一线骑手反馈',
-      content: '示例内容：演示行业观察类信息归档。系统支持通过左侧「+ 录入新推文」手动录入单条推文，也支持通过「导入 JSON」批量同步外部采集脚本抓取的数据。',
+      content: '示例长文内容：演示行业观察类信息归档。\n\n【一线反馈整理】\n多名配送员在社交平台晒出近期单价明细，午高峰短途单补贴有所回落，而恶劣天气补贴触发门槛提高。部分站点骑手自发整理了不同时段收益对比表。\n\n【使用提示】\n点击左上角「+ 录入新推文」即可随时手动归档一条新推文，也可以通过「导入 JSON」批量导入外部抓取的数据。',
       tags: ['灵活用工', '平台经济', '一线反馈'],
       mediaCount: 4,
       metrics: { replies: 328, reposts: 940, likes: 4210 },
@@ -66,7 +66,7 @@
       priority: 'medium',
       isDemo: true,
       title: '【示例归档】地方公共服务数字平台实名认证流程变更整理',
-      content: '示例内容：展示政策与公共服务类信息的结构化归档格式。通过左侧频道栏可以一键切换分类或「★ 星标收藏」，下方电报流按高密度行排列，方便一眼扫完数十条更新。',
+      content: '示例长文内容：展示政策与公共服务类信息的结构化归档格式。\n\n【变更要点】\n多地政务 App 与小程序近期升级了人脸核验与多因素认证流程，部分老年群体线下代办窗口新增了辅助核验通道。\n\n【本地导出】\n在文章阅读界面点击「复制 Markdown」即可将当前文章整理成标准 Markdown 文档，方便粘贴到 Obsidian / Notion 等本地知识库。',
       tags: ['数字政务', '隐私合规', '政策解读'],
       mediaCount: 1,
       metrics: { replies: 219, reposts: 760, likes: 3150 },
@@ -84,7 +84,7 @@
       priority: 'normal',
       isDemo: true,
       title: '【示例归档】冬季极端降温天气下部分社区供暖实测记录',
-      content: '示例内容：展示多媒体附件计数、地区标签与时间格式化展示。未来如果部署了本地后端（Node/Python），可以自动归档推文配图与视频快照防止原链失效。',
+      content: '示例长文内容：展示多媒体附件计数、地区标签与时间格式化展示。\n\n【现场投稿汇总】\n寒潮过境期间，多位网友上传了家中室温实测照片与物业群通知截图。其中老旧小区顶楼与边户温差问题较为集中。\n\n【扩展能力】\n未来如果部署本地后端（Node / Python），点开文章后可直接预览本地缓存的推文原图与视频快照，防止原链接失效。',
       tags: ['民生保障', '极端天气', '现场记录'],
       mediaCount: 5,
       metrics: { replies: 154, reposts: 430, likes: 1890 },
@@ -102,7 +102,7 @@
       priority: 'normal',
       isDemo: true,
       title: '【示例归档】开源信息归档与去中心化镜像工具讨论摘录',
-      content: '示例内容：展示科技与网络主题归档。本站点采用纯静态前端 + LocalStorage 本地持久化设计，无需复杂配置即可在 MacBook / Windows 本地直接运行，后续可无缝对接自动采集服务。',
+      content: '示例长文内容：展示科技与网络主题归档。\n\n【技术方案摘录】\n社区开发者对比了几种轻量级信息归档方式：静态 JSON 快照 + 本地浏览器查看、RSSHub 自托管订阅、以及 SQLite 全文索引方案。\n\n【当前架构】\n本站点目前采用纯静态前端 + LocalStorage 本地持久化设计，在 MacBook / Windows 本地无需任何复杂配置即可直接打开浏览。',
       tags: ['信息归档', '开源工具', '数据备份'],
       mediaCount: 0,
       metrics: { replies: 98, reposts: 520, likes: 2470 },
@@ -115,7 +115,8 @@
   const state = {
     tweets: [],
     selectedId: null,
-    channel: '全部信号', // or category name, or '__STARRED__'
+    readerOpen: false,
+    channel: '全部信号',
     search: '',
     region: '全部地区',
     sortBy: 'newest'
@@ -134,6 +135,8 @@
     dispatchStage: document.getElementById('dispatch-stage'),
     wireCountLabel: document.getElementById('wire-count-label'),
     wireList: document.getElementById('wire-list'),
+    articleReader: document.getElementById('article-reader'),
+    readerShell: document.getElementById('reader-shell'),
     openAddModalBtn: document.getElementById('open-add-modal-btn'),
     addModal: document.getElementById('add-modal'),
     closeAddModalBtn: document.getElementById('close-add-modal-btn'),
@@ -258,6 +261,167 @@
     return list;
   }
 
+  function copyMarkdown(item) {
+    const md = [
+      `### ${item.title}`,
+      `- **来源**：${item.author || '李老师不是你老师'} (${item.handle || '@whyyoutouzhele'})`,
+      `- **时间**：${fmtDate(item.publishedAt)}`,
+      `- **频道 / 地区**：${item.category} / ${item.region || '未分区'}`,
+      `- **标签**：${(item.tags || []).map(t => `#${t}`).join(' ')}`,
+      `- **原链**：${item.sourceUrl || 'https://x.com/whyyoutouzhele'}`,
+      '',
+      item.content,
+      item.note ? `\n> 批注：${item.note}` : ''
+    ].join('\n');
+
+    navigator.clipboard.writeText(md).then(
+      () => showToast('已复制 Markdown 归档'),
+      () => showToast('剪贴板受限，请手动复制')
+    );
+  }
+
+  function openArticleReader(id) {
+    if (id) state.selectedId = id;
+    state.readerOpen = true;
+    document.body.style.overflow = 'hidden';
+    renderStageAndWire();
+    renderArticleReader();
+  }
+
+  function closeArticleReader() {
+    state.readerOpen = false;
+    document.body.style.overflow = '';
+    els.articleReader.classList.remove('open');
+  }
+
+  function renderArticleReader() {
+    if (!state.readerOpen) {
+      els.articleReader.classList.remove('open');
+      return;
+    }
+
+    const filtered = getFilteredTweets();
+    let idx = filtered.findIndex(t => t.id === state.selectedId);
+    if (idx === -1 && filtered.length) {
+      idx = 0;
+      state.selectedId = filtered[0].id;
+    }
+    const item = filtered[idx] || state.tweets.find(t => t.id === state.selectedId);
+
+    if (!item) {
+      closeArticleReader();
+      return;
+    }
+
+    const priorityLabel = { high: 'HIGH · 重点追踪', medium: 'MEDIUM · 常规关注', normal: 'NORMAL · 普通归档' }[item.priority] || 'NORMAL';
+    const mediaHtml = item.mediaCount > 0
+      ? `<div class="reader-media-grid">${Array.from({ length: item.mediaCount }, (_, i) => `
+          <div class="reader-media-slot">
+            <strong>ARCHIVE_MEDIA_${String(i + 1).padStart(2, '0')}</strong>
+            <span>推文附带媒体占位（本地部署后端后可自动缓存原图/视频）</span>
+          </div>
+        `).join('')}</div>`
+      : '';
+
+    els.readerShell.innerHTML = `
+      <div class="reader-topbar">
+        <div class="reader-nav-group">
+          <button type="button" class="btn" id="reader-back-btn">← 返回列表</button>
+          <span class="reader-id-badge">DISPATCH // ${esc(item.id)}</span>
+        </div>
+        <div class="reader-nav-group">
+          <button type="button" class="btn btn-subtle" id="reader-prev-btn">← 上一篇</button>
+          <button type="button" class="btn btn-subtle" id="reader-next-btn">下一篇 →</button>
+          <button type="button" class="btn btn-subtle" id="reader-esc-btn">ESC</button>
+        </div>
+      </div>
+
+      <article class="reader-article">
+        <div class="reader-author-bar">
+          <div class="reader-author-info">
+            <div class="reader-avatar">李</div>
+            <div>
+              <div class="reader-author-name">${esc(item.author || '李老师不是你老师')}</div>
+              <div class="reader-author-handle">${esc(item.handle || '@whyyoutouzhele')}</div>
+            </div>
+          </div>
+          <div class="reader-meta-chips">
+            <span class="kicker-cat">${esc(item.category)}</span>
+            <span class="kicker-region">${esc(item.region || '未分区')}</span>
+            <span>${esc(fmtDate(item.publishedAt))}</span>
+            <span>${priorityLabel}</span>
+          </div>
+        </div>
+
+        <h1 class="reader-title">${esc(item.title)}</h1>
+        <div class="reader-body">${esc(item.content)}</div>
+
+        ${mediaHtml}
+
+        <div class="stage-tags" style="margin-bottom:18px;">
+          ${(item.tags || []).map(tag => `<span class="wire-tag">#${esc(tag)}</span>`).join('')}
+        </div>
+
+        <div class="reader-stats-bar">
+          <div class="reader-stats-nums">
+            <span>REPLIES <strong>${fmtNum(item.metrics?.replies)}</strong></span>
+            <span>REPOSTS <strong>${fmtNum(item.metrics?.reposts)}</strong></span>
+            <span>LIKES <strong>${fmtNum(item.metrics?.likes)}</strong></span>
+          </div>
+          <a class="stage-link" href="${esc(item.sourceUrl || 'https://x.com/whyyoutouzhele')}" target="_blank" rel="noopener noreferrer">
+            ↗ 前往 X 查看原推文
+          </a>
+        </div>
+
+        <div class="reader-note-box">
+          <label class="field-label" for="reader-note-input">ANALYST NOTE // 个人情报批注（保存至本地）</label>
+          <textarea id="reader-note-input" class="textarea-box" placeholder="补充事件背景、核实结果或关联线索...">${esc(item.note || '')}</textarea>
+        </div>
+
+        <div class="reader-footer-bar">
+          <button type="button" class="btn btn-phosphor" id="reader-save-note-btn">保存批注</button>
+          <button type="button" class="btn ${item.starred ? 'btn-phosphor' : ''}" id="reader-star-btn">${item.starred ? '★ 已收藏' : '☆ 加入收藏'}</button>
+          <button type="button" class="btn" id="reader-copy-md-btn">复制 Markdown</button>
+          <button type="button" class="btn btn-danger" id="reader-delete-btn" style="margin-left:auto;">删除此文章</button>
+        </div>
+      </article>
+    `;
+
+    els.articleReader.classList.add('open');
+    els.articleReader.scrollTop = 0;
+
+    document.getElementById('reader-back-btn').addEventListener('click', closeArticleReader);
+    document.getElementById('reader-esc-btn').addEventListener('click', closeArticleReader);
+    document.getElementById('reader-prev-btn').addEventListener('click', () => stepSelection(-1, true));
+    document.getElementById('reader-next-btn').addEventListener('click', () => stepSelection(1, true));
+
+    document.getElementById('reader-save-note-btn').addEventListener('click', () => {
+      item.note = document.getElementById('reader-note-input').value;
+      saveState();
+      renderStageAndWire();
+      showToast('批注已保存至本地');
+    });
+
+    document.getElementById('reader-star-btn').addEventListener('click', () => {
+      item.starred = !item.starred;
+      saveState();
+      renderAll();
+      renderArticleReader();
+      showToast(item.starred ? '已加入星标收藏' : '已取消收藏');
+    });
+
+    document.getElementById('reader-copy-md-btn').addEventListener('click', () => copyMarkdown(item));
+
+    document.getElementById('reader-delete-btn').addEventListener('click', () => {
+      state.tweets = state.tweets.filter(t => t.id !== item.id);
+      state.selectedId = null;
+      saveState();
+      closeArticleReader();
+      renderAll();
+      showToast(`已移除文章 ${item.id}`);
+    });
+  }
+
   function renderRail() {
     const total = state.tweets.length;
     const high = state.tweets.filter(t => t.priority === 'high').length;
@@ -349,7 +513,7 @@
             ${item.mediaCount ? `<span>MEDIA ×${item.mediaCount}</span>` : ''}
           </div>
 
-          <h2 class="stage-headline">${esc(item.title)}</h2>
+          <h2 class="stage-headline" id="stage-open-headline" title="点击点开阅读全文">${esc(item.title)}</h2>
           <p class="stage-body">${esc(item.content)}</p>
 
           <div class="stage-tags">
@@ -357,11 +521,11 @@
           </div>
 
           <div class="stage-toolbar">
+            <button type="button" class="btn btn-akira" id="stage-open-reader-btn">点开阅读全文 ↗</button>
             <button type="button" class="btn ${item.starred ? 'btn-phosphor' : ''}" id="stage-star-btn">
               ${item.starred ? '★ 已收藏' : '☆ 加入收藏'}
             </button>
             <button type="button" class="btn" id="stage-copy-md-btn">复制 Markdown</button>
-            <button type="button" class="btn btn-danger" id="stage-delete-btn">删除条目</button>
             <a class="stage-link" href="${esc(item.sourceUrl || 'https://x.com/whyyoutouzhele')}" target="_blank" rel="noopener noreferrer">
               ↗ 打开 X 原推文
             </a>
@@ -385,8 +549,10 @@
       </div>
     `;
 
-    document.getElementById('prev-signal-btn').addEventListener('click', () => stepSelection(-1));
-    document.getElementById('next-signal-btn').addEventListener('click', () => stepSelection(1));
+    document.getElementById('prev-signal-btn').addEventListener('click', () => stepSelection(-1, false));
+    document.getElementById('next-signal-btn').addEventListener('click', () => stepSelection(1, false));
+    document.getElementById('stage-open-headline').addEventListener('click', () => openArticleReader(item.id));
+    document.getElementById('stage-open-reader-btn').addEventListener('click', () => openArticleReader(item.id));
 
     document.getElementById('stage-star-btn').addEventListener('click', () => {
       item.starred = !item.starred;
@@ -401,35 +567,8 @@
       showToast('批注已写入本地存储');
     });
 
-    document.getElementById('stage-copy-md-btn').addEventListener('click', async () => {
-      const md = [
-        `### ${item.title}`,
-        `- **来源**：${item.author || '李老师不是你老师'} (${item.handle || '@whyyoutouzhele'})`,
-        `- **时间**：${fmtDate(item.publishedAt)}`,
-        `- **频道 / 地区**：${item.category} / ${item.region || '未分区'}`,
-        `- **标签**：${(item.tags || []).map(t => `#${t}`).join(' ')}`,
-        `- **原链**：${item.sourceUrl || 'https://x.com/whyyoutouzhele'}`,
-        '',
-        item.content,
-        item.note ? `\n> 批注：${item.note}` : ''
-      ].join('\n');
-      try {
-        await navigator.clipboard.writeText(md);
-        showToast('已复制 Markdown 归档');
-      } catch {
-        showToast('剪贴板受限，请手动复制');
-      }
-    });
+    document.getElementById('stage-copy-md-btn').addEventListener('click', () => copyMarkdown(item));
 
-    document.getElementById('stage-delete-btn').addEventListener('click', () => {
-      state.tweets = state.tweets.filter(t => t.id !== item.id);
-      state.selectedId = null;
-      saveState();
-      renderAll();
-      showToast(`已移除 ${item.id}`);
-    });
-
-    // High-density wire rows
     els.wireList.innerHTML = filtered.map((t, idx) => `
       <div class="wire-row ${t.id === state.selectedId ? 'active' : ''}" data-id="${esc(t.id)}" data-priority="${esc(t.priority || 'normal')}">
         <div class="row-idx">${String(idx + 1).padStart(2, '0')}</div>
@@ -437,7 +576,7 @@
         <div class="row-cat">${esc(t.category)}</div>
         <div class="row-main">
           <div class="row-headline">${esc(t.title)}</div>
-          <div class="row-sub">${esc(t.region || '全国')} · ${esc(t.content)}</div>
+          <div class="row-sub">${esc(t.region || '全国')} · ${esc(t.content.replace(/\n+/g, ' '))}</div>
         </div>
         <div class="row-metrics">RT ${fmtNum(t.metrics?.reposts)} · ❤ ${fmtNum(t.metrics?.likes)}</div>
         <button type="button" class="row-star ${t.starred ? 'starred' : ''}" data-star-id="${esc(t.id)}" title="收藏">${t.starred ? '★' : '☆'}</button>
@@ -445,13 +584,14 @@
     `).join('');
   }
 
-  function stepSelection(delta) {
+  function stepSelection(delta, keepReader) {
     const filtered = getFilteredTweets();
     if (!filtered.length) return;
     const idx = filtered.findIndex(t => t.id === state.selectedId);
     const nextIdx = (idx + delta + filtered.length) % filtered.length;
     state.selectedId = filtered[nextIdx].id;
     renderStageAndWire();
+    if (keepReader || state.readerOpen) renderArticleReader();
   }
 
   function renderAll() {
@@ -507,9 +647,11 @@
 
       const row = e.target.closest('.wire-row');
       if (!row) return;
-      state.selectedId = row.dataset.id;
-      renderStageAndWire();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      openArticleReader(row.dataset.id);
+    });
+
+    els.articleReader.addEventListener('click', e => {
+      if (e.target === els.articleReader) closeArticleReader();
     });
 
     els.openAddModalBtn.addEventListener('click', openModal);
@@ -554,7 +696,8 @@
       els.addForm.reset();
       closeModal();
       renderAll();
-      showToast(`已收录新信号 ${id}`);
+      openArticleReader(id);
+      showToast(`已收录新文章 ${id}`);
     });
 
     els.exportBtn.addEventListener('click', () => {
@@ -627,6 +770,7 @@
       state.search = '';
       state.selectedId = state.tweets[0]?.id || null;
       els.searchInput.value = '';
+      closeArticleReader();
       saveState();
       renderAll();
       showToast('已恢复内置示例数据');
@@ -634,14 +778,18 @@
 
     document.addEventListener('keydown', e => {
       const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
-      if (e.key === '/' && !typing) {
+      if (e.key === '/' && !typing && !state.readerOpen) {
         e.preventDefault();
         els.searchInput.focus();
       } else if (e.key === 'Escape') {
-        closeModal();
+        if (els.addModal.classList.contains('open')) {
+          closeModal();
+        } else if (state.readerOpen) {
+          closeArticleReader();
+        }
       } else if (!typing && !els.addModal.classList.contains('open')) {
-        if (e.key === 'ArrowLeft') stepSelection(-1);
-        if (e.key === 'ArrowRight') stepSelection(1);
+        if (e.key === 'ArrowLeft') stepSelection(-1, state.readerOpen);
+        if (e.key === 'ArrowRight') stepSelection(1, state.readerOpen);
       }
     });
   }
