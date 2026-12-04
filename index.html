@@ -3,149 +3,109 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEON ARCHIVE // @whyyoutouzhele 推文信息收集终端</title>
-  <meta name="description" content="赛博朋克风格现代化推特信息收集与归档终端，面向李老师不是你老师（@whyyoutouzhele）推文的检索、分类、批注与本地备份。" />
+  <title>KAIROS WIRE // @whyyoutouzhele 赛博电报归档台</title>
+  <meta name="description" content="赛博朋克电报室风格的推特信息收集与阅读终端，面向 @whyyoutouzhele（李老师不是你老师）推文的快速浏览、聚焦阅读、批注与本地归档。" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Telemetry Bar -->
-    <div class="telemetry-bar" aria-label="系统遥测状态栏">
-      <div class="telemetry-group">
-        <span class="telemetry-item">
-          <span class="signal-dot" aria-hidden="true"></span>
-          <span>NODE: ALPHA-LOCAL</span>
-        </span>
-        <span class="telemetry-item">
-          <span class="signal-tag">TARGET // @whyyoutouzhele</span>
-        </span>
-        <span class="telemetry-item">MODE: 静态演示 + 本地归档</span>
+  <div class="workstation">
+    <!-- Left Vertical Cyber Rail -->
+    <aside class="rail" aria-label="频道与系统控制栏">
+      <div class="rail-brand">
+        <div class="brand-code">WIRE-09 // OSINT DESK</div>
+        <h1 class="brand-name">KAIROS WIRE</h1>
+        <div class="brand-handle">@whyyoutouzhele · 李老师不是你老师</div>
       </div>
-      <div class="telemetry-group">
-        <span class="telemetry-item" id="telemetry-clock">--</span>
-      </div>
-    </div>
 
-    <!-- Hero Command Header -->
-    <header class="hero-header">
-      <div>
-        <div class="brand-eyebrow">CYBERNETIC OSINT ARCHIVE // X-FEED TERMINAL</div>
-        <h1 class="hero-title">
-          NEON ARCHIVE 信息收集站
-          <span class="accent-handle">@whyyoutouzhele</span>
-        </h1>
-        <p class="hero-subtitle">
-          面向推特「李老师不是你老师」推文的赛博朋克风信息收录、检索与本地归档终端。当前预置示例数据结构，支持手动收录、批注、Markdown 导出及 JSON 批量导入，后续可无缝接入自动采集脚本。
-        </p>
+      <nav class="rail-section" aria-label="频道导航">
+        <div class="rail-heading">CHANNELS // 信号频道</div>
+        <div class="channel-list" id="channel-list"></div>
+      </nav>
+
+      <div class="rail-telemetry" aria-label="归档摘要">
+        <div class="telemetry-line"><span>TOTAL SIGNALS</span><strong id="tel-total">00</strong></div>
+        <div class="telemetry-line"><span>HIGH PRIORITY</span><strong class="val-red" id="tel-high">00</strong></div>
+        <div class="telemetry-line"><span>STARRED</span><strong class="val-green" id="tel-starred">00</strong></div>
+        <div class="telemetry-line"><span>MODE</span><strong>DEMO + LOCAL</strong></div>
       </div>
-      <div class="hero-actions">
-        <button type="button" class="btn btn-primary" id="open-add-modal-btn">+ 收录推文</button>
-        <button type="button" class="btn" id="import-json-btn">导入 JSON</button>
+
+      <div class="rail-actions">
+        <button type="button" class="btn btn-akira" id="open-add-modal-btn">+ 录入新推文</button>
+        <div class="rail-actions-row">
+          <button type="button" class="btn" id="import-json-btn">导入 JSON</button>
+          <button type="button" class="btn" id="export-json-btn">导出备份</button>
+        </div>
         <input type="file" id="import-json-input" accept=".json,application/json" hidden />
-        <button type="button" class="btn" id="export-json-btn">导出归档</button>
-        <button type="button" class="btn btn-ghost" id="reset-data-btn" title="恢复内置示例数据">重置示例</button>
+        <button type="button" class="btn btn-subtle" id="reset-data-btn">恢复内置示例数据</button>
       </div>
-    </header>
+    </aside>
 
-    <!-- Metrics Strip -->
-    <section class="metrics-strip" aria-label="归档统计概览">
-      <div class="metric-cell">
-        <div class="metric-label">TOTAL ARCHIVED</div>
-        <div class="metric-value" id="metric-total">00</div>
-        <div class="metric-sub">已收录推文总数</div>
-      </div>
-      <div class="metric-cell is-crimson">
-        <div class="metric-label">HIGH PRIORITY</div>
-        <div class="metric-value" id="metric-high">00</div>
-        <div class="metric-sub">高优先级重点事件</div>
-      </div>
-      <div class="metric-cell is-yellow">
-        <div class="metric-label">STARRED SIGNALS</div>
-        <div class="metric-value" id="metric-starred">00</div>
-        <div class="metric-sub">已星标收藏条目</div>
-      </div>
-      <div class="metric-cell is-emerald">
-        <div class="metric-label">TOPIC CHANNELS</div>
-        <div class="metric-value" id="metric-categories">00</div>
-        <div class="metric-sub">覆盖情报分类</div>
-      </div>
-    </section>
-
-    <!-- Control & Filter Bar -->
-    <section class="control-bar" aria-label="检索与筛选控制栏">
-      <div class="control-row-top">
-        <div class="search-wrap">
-          <span class="search-prefix">&gt;_</span>
+    <!-- Main Split Deck: Topbar + Spotlight Reader + Wire Stream -->
+    <div class="main-deck">
+      <header class="wire-topbar">
+        <div class="topbar-left">
+          <span class="live-tag">● WIRE ACTIVE</span>
+          <span id="active-channel-label">CHANNEL: 全部信号</span>
+          <span id="telemetry-clock">--</span>
+        </div>
+        <div class="topbar-search">
+          <span>&gt;_</span>
           <input
             type="search"
             id="search-input"
-            class="search-input"
-            placeholder="检索关键词、标签、地区、ID 或批注..."
+            class="input-box"
+            placeholder="过滤关键词、地区、标签或批注..."
             autocomplete="off"
           />
-          <span class="search-kbd">/</span>
+          <kbd class="kbd-hint">/</kbd>
+        </div>
+      </header>
+
+      <!-- Upper Zone: Full-Width Editorial Dispatch Reader -->
+      <section class="dispatch-stage" id="dispatch-stage" aria-label="当前聚焦推文阅读区"></section>
+
+      <!-- Lower Zone: High-Density Cyberpunk Wire Stream -->
+      <main class="wire-section" aria-label="推文电报流列表">
+        <div class="wire-header">
+          <h2 class="wire-title">INCOMING WIRE // <strong id="wire-count-label">0 条信号</strong>（点击任意行锁定至上方大屏，支持 ← / → 切换）</h2>
+          <div class="wire-controls">
+            <select id="region-select" class="select-box" aria-label="按地区筛选">
+              <option value="全部地区">全部地区</option>
+            </select>
+            <select id="sort-select" class="select-box" aria-label="排序方式">
+              <option value="newest">时间：最新优先</option>
+              <option value="oldest">时间：最早优先</option>
+              <option value="priority">级别：高优优先</option>
+              <option value="engagement">热度：互动优先</option>
+            </select>
+          </div>
         </div>
 
-        <select id="region-select" class="select-input" aria-label="按地区筛选">
-          <option value="全部地区">全部地区</option>
-        </select>
-
-        <select id="sort-select" class="select-input" aria-label="排序方式">
-          <option value="newest">最新发布优先</option>
-          <option value="oldest">最早发布优先</option>
-          <option value="priority">优先级优先</option>
-          <option value="engagement">互动热度优先</option>
-        </select>
-
-        <div class="view-toggle" role="group" aria-label="切换视图模式">
-          <button type="button" id="view-grid-btn" class="view-btn active">GRID</button>
-          <button type="button" id="view-timeline-btn" class="view-btn">TIMELINE</button>
-        </div>
-      </div>
-
-      <div class="control-row-tags">
-        <div class="category-strip" id="category-strip"></div>
-        <button type="button" id="star-filter-btn" class="star-filter-btn">★ 仅看收藏</button>
-      </div>
-    </section>
-
-    <!-- Main Workspace: Feed + Detail Inspector -->
-    <main class="workspace-grid">
-      <section class="feed-container" id="feed-container" aria-label="推文归档列表"></section>
-
-      <aside class="inspector-panel" id="inspector-panel" aria-label="推文详情检视面板">
-        <div class="inspector-header">
-          <span class="inspector-label">SIGNAL INSPECTOR // 详情面板</span>
-          <button type="button" class="btn btn-ghost inspector-close-mobile" id="inspector-close-mobile">关闭</button>
-        </div>
-        <div id="inspector-content"></div>
-      </aside>
-    </main>
+        <div class="wire-list" id="wire-list"></div>
+      </main>
+    </div>
   </div>
 
   <!-- Add Tweet Modal -->
   <div class="modal-backdrop" id="add-modal" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
-    <div class="modal-dialog">
+    <div class="modal-box">
       <div class="modal-head">
-        <h2 class="modal-title" id="add-modal-title">NEW SIGNAL // 手动收录推文</h2>
-        <button type="button" class="btn btn-ghost" id="close-add-modal-btn">ESC</button>
+        <h2 id="add-modal-title">DISPATCH INGEST // 手动收录推文</h2>
+        <button type="button" class="btn btn-subtle" id="close-add-modal-btn">ESC</button>
       </div>
-
       <form id="add-tweet-form">
         <div class="form-grid">
           <div class="form-full">
-            <label class="field-label" for="input-title">标题 / 摘要 *</label>
-            <input type="text" id="input-title" class="field-input" placeholder="简明概括推文核心事件" required />
+            <label class="field-label" for="input-title">标题 / 事件摘要 *</label>
+            <input type="text" id="input-title" class="input-box" placeholder="一句话概括推文内容" required />
           </div>
-
           <div class="form-full">
             <label class="field-label" for="input-content">推文正文 *</label>
-            <textarea id="input-content" class="field-textarea" placeholder="粘贴 @whyyoutouzhele 推文正文内容..." required></textarea>
+            <textarea id="input-content" class="textarea-box" placeholder="粘贴 @whyyoutouzhele 推文正文..." required></textarea>
           </div>
-
           <div>
-            <label class="field-label" for="input-category">分类频道</label>
-            <select id="input-category" class="field-input">
+            <label class="field-label" for="input-category">频道分类</label>
+            <select id="input-category" class="select-box">
               <option value="社会民生">社会民生</option>
               <option value="热点追踪">热点追踪</option>
               <option value="行业财经">行业财经</option>
@@ -154,41 +114,35 @@
               <option value="科技网络">科技网络</option>
             </select>
           </div>
-
           <div>
             <label class="field-label" for="input-region">关联地区</label>
-            <input type="text" id="input-region" class="field-input" placeholder="如：华东 / 北京 / 全国" />
+            <input type="text" id="input-region" class="input-box" placeholder="例如：华东 / 北京 / 全国" />
           </div>
-
           <div>
-            <label class="field-label" for="input-priority">优先级</label>
-            <select id="input-priority" class="field-input">
-              <option value="high">高优先级 (HIGH)</option>
-              <option value="medium" selected>中优先级 (MEDIUM)</option>
-              <option value="normal">常规归档 (NORMAL)</option>
+            <label class="field-label" for="input-priority">信号优先级</label>
+            <select id="input-priority" class="select-box">
+              <option value="high">HIGH · 重点追踪</option>
+              <option value="medium" selected>MEDIUM · 常规关注</option>
+              <option value="normal">NORMAL · 普通归档</option>
             </select>
           </div>
-
           <div>
             <label class="field-label" for="input-tags">标签（逗号分隔）</label>
-            <input type="text" id="input-tags" class="field-input" placeholder="如：热点, 后续更新, 现场" />
+            <input type="text" id="input-tags" class="input-box" placeholder="例如：现场, 后续更新" />
           </div>
-
           <div class="form-full">
-            <label class="field-label" for="input-url">原推文链接 (X / Twitter URL)</label>
-            <input type="url" id="input-url" class="field-input" placeholder="https://x.com/whyyoutouzhele/status/..." />
+            <label class="field-label" for="input-url">原推文链接</label>
+            <input type="url" id="input-url" class="input-box" placeholder="https://x.com/whyyoutouzhele/status/..." />
           </div>
         </div>
-
         <div class="modal-foot">
-          <button type="button" class="btn btn-ghost" id="cancel-add-btn">取消</button>
-          <button type="submit" class="btn btn-primary">写入归档库</button>
+          <button type="button" class="btn btn-subtle" id="cancel-add-btn">取消</button>
+          <button type="submit" class="btn btn-akira">写入电报库</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./app.js"></script>

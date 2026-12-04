@@ -1,5 +1,5 @@
 (() => {
-  const STORAGE_KEY = 'gemini_cyber_archive_v1';
+  const STORAGE_KEY = 'kairos_wire_archive_v2';
 
   const FALLBACK_TWEETS = [
     {
@@ -12,7 +12,7 @@
       priority: 'high',
       isDemo: true,
       title: '【示例归档】多地早高峰地铁客流预警与临时限流通报汇总',
-      content: '这是一条用于展示界面排版与归档结构的示例推文。真实接入后，这里会展示推文完整正文、投稿背景与时间戳记录。支持按关键词、地区、分类快速检索，并可附加个人情报批注。',
+      content: '这是一条用于展示界面排版与归档结构的示例推文。真实接入后，这里会展示推文完整正文、投稿背景与时间戳记录。上方焦点阅读区让你无需挤压在窄侧栏里就能舒适读完长文，下方电报流则方便快速扫视全部归档条目。',
       tags: ['公共交通', '城市运行', '网友投稿'],
       mediaCount: 3,
       metrics: { replies: 412, reposts: 1280, likes: 5840 },
@@ -30,7 +30,7 @@
       priority: 'high',
       isDemo: true,
       title: '【示例归档】高校宿舍用电管理新规引发讨论的后续进展',
-      content: '示例内容：用于演示事件持续追踪卡片。你可以在右侧详情面板中记录后续进展、补充关联链接，或一键复制为 Markdown 归档到 Obsidian / Notion 等本地知识库。',
+      content: '示例内容：用于演示事件持续追踪。你可以在右侧批注栏直接补充后续进展，或点击「复制 Markdown」一键归档到 Obsidian / Notion 等本地知识库，支持键盘 ← / → 快速切换上一条或下一条推文。',
       tags: ['校园动态', '后续更新', '舆情记录'],
       mediaCount: 2,
       metrics: { replies: 685, reposts: 1920, likes: 8310 },
@@ -48,7 +48,7 @@
       priority: 'medium',
       isDemo: true,
       title: '【示例归档】外卖与即时配送平台算法抽成调整一线骑手反馈',
-      content: '示例内容：演示行业观察类信息归档。系统支持通过顶部的「收录推文」按钮手动录入单条推文，也支持通过「导入 JSON」批量同步外部采集脚本抓取的数据。',
+      content: '示例内容：演示行业观察类信息归档。系统支持通过左侧「+ 录入新推文」手动录入单条推文，也支持通过「导入 JSON」批量同步外部采集脚本抓取的数据。',
       tags: ['灵活用工', '平台经济', '一线反馈'],
       mediaCount: 4,
       metrics: { replies: 328, reposts: 940, likes: 4210 },
@@ -66,7 +66,7 @@
       priority: 'medium',
       isDemo: true,
       title: '【示例归档】地方公共服务数字平台实名认证流程变更整理',
-      content: '示例内容：展示政策与公共服务类信息的结构化归档格式。通过顶部筛选栏可以快速切换到「仅看收藏」或按时间线模式浏览，方便做阶段性复盘。',
+      content: '示例内容：展示政策与公共服务类信息的结构化归档格式。通过左侧频道栏可以一键切换分类或「★ 星标收藏」，下方电报流按高密度行排列，方便一眼扫完数十条更新。',
       tags: ['数字政务', '隐私合规', '政策解读'],
       mediaCount: 1,
       metrics: { replies: 219, reposts: 760, likes: 3150 },
@@ -102,7 +102,7 @@
       priority: 'normal',
       isDemo: true,
       title: '【示例归档】开源信息归档与去中心化镜像工具讨论摘录',
-      content: '示例内容：展示科技与网络主题归档。本站点目前采用纯静态前端 + LocalStorage 本地持久化设计，无需复杂配置即可在 MacBook / Windows 本地直接运行，后续可无缝对接自动采集服务。',
+      content: '示例内容：展示科技与网络主题归档。本站点采用纯静态前端 + LocalStorage 本地持久化设计，无需复杂配置即可在 MacBook / Windows 本地直接运行，后续可无缝对接自动采集服务。',
       tags: ['信息归档', '开源工具', '数据备份'],
       mediaCount: 0,
       metrics: { replies: 98, reposts: 520, likes: 2470 },
@@ -115,31 +115,25 @@
   const state = {
     tweets: [],
     selectedId: null,
+    channel: '全部信号', // or category name, or '__STARRED__'
     search: '',
-    category: '全部',
     region: '全部地区',
-    sortBy: 'newest',
-    starredOnly: false,
-    viewMode: 'grid'
+    sortBy: 'newest'
   };
 
   const els = {
     clock: document.getElementById('telemetry-clock'),
-    metricTotal: document.getElementById('metric-total'),
-    metricHigh: document.getElementById('metric-high'),
-    metricStarred: document.getElementById('metric-starred'),
-    metricCategories: document.getElementById('metric-categories'),
+    activeChannelLabel: document.getElementById('active-channel-label'),
+    channelList: document.getElementById('channel-list'),
+    telTotal: document.getElementById('tel-total'),
+    telHigh: document.getElementById('tel-high'),
+    telStarred: document.getElementById('tel-starred'),
     searchInput: document.getElementById('search-input'),
     regionSelect: document.getElementById('region-select'),
     sortSelect: document.getElementById('sort-select'),
-    categoryStrip: document.getElementById('category-strip'),
-    starFilterBtn: document.getElementById('star-filter-btn'),
-    viewGridBtn: document.getElementById('view-grid-btn'),
-    viewTimelineBtn: document.getElementById('view-timeline-btn'),
-    feedContainer: document.getElementById('feed-container'),
-    inspectorPanel: document.getElementById('inspector-panel'),
-    inspectorContent: document.getElementById('inspector-content'),
-    inspectorCloseMobile: document.getElementById('inspector-close-mobile'),
+    dispatchStage: document.getElementById('dispatch-stage'),
+    wireCountLabel: document.getElementById('wire-count-label'),
+    wireList: document.getElementById('wire-list'),
     openAddModalBtn: document.getElementById('open-add-modal-btn'),
     addModal: document.getElementById('add-modal'),
     closeAddModalBtn: document.getElementById('close-add-modal-btn'),
@@ -154,33 +148,34 @@
 
   let toastTimer = null;
 
-  function showToast(message) {
-    els.toast.textContent = `> ${message}`;
+  function showToast(msg) {
+    els.toast.textContent = `> ${msg}`;
     els.toast.classList.add('visible');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      els.toast.classList.remove('visible');
-    }, 2400);
+    toastTimer = setTimeout(() => els.toast.classList.remove('visible'), 2300);
   }
 
-  function escapeHtml(text) {
-    return String(text ?? '').replace(/[&<>"']/g, ch => ({
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#39;'
+  function esc(str) {
+    return String(str ?? '').replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[ch]));
   }
 
-  function formatDate(isoStr) {
-    const d = new Date(isoStr);
-    if (Number.isNaN(d.getTime())) return isoStr || '-';
-    const pad = n => String(n).padStart(2, '0');
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  function fmtDate(iso) {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return iso || '-';
+    const p = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
   }
 
-  function formatNumber(n) {
+  function fmtShortDate(iso) {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '-';
+    const p = n => String(n).padStart(2, '0');
+    return `${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  }
+
+  function fmtNum(n) {
     const num = Number(n || 0);
     if (num >= 10000) return `${(num / 10000).toFixed(1)}w`;
     if (num >= 1000) return `${(num / 1000).toFixed(1)}k`;
@@ -191,7 +186,7 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state.tweets));
     } catch {
-      // Ignore storage quota errors
+      // ignore quota errors
     }
   }
 
@@ -206,7 +201,7 @@
         }
       }
     } catch {
-      // Fall through to fetch/fallback
+      // fall through
     }
 
     try {
@@ -223,44 +218,39 @@
       // file:// protocol fallback
     }
 
-    state.tweets = FALLBACK_TWEETS.map(item => ({ ...item, tags: [...item.tags], metrics: { ...item.metrics } }));
+    state.tweets = FALLBACK_TWEETS.map(item => ({
+      ...item,
+      tags: [...item.tags],
+      metrics: { ...item.metrics }
+    }));
     saveState();
   }
 
   function getFilteredTweets() {
     const q = state.search.trim().toLowerCase();
     const list = state.tweets.filter(t => {
-      if (state.category !== '全部' && t.category !== state.category) return false;
+      if (state.channel === '__STARRED__') {
+        if (!t.starred) return false;
+      } else if (state.channel !== '全部信号' && t.category !== state.channel) {
+        return false;
+      }
       if (state.region !== '全部地区' && t.region !== state.region) return false;
-      if (state.starredOnly && !t.starred) return false;
       if (q) {
-        const haystack = [
-          t.id,
-          t.title,
-          t.content,
-          t.category,
-          t.region,
-          t.note,
-          ...(t.tags || [])
-        ].join(' ').toLowerCase();
-        if (!haystack.includes(q)) return false;
+        const hay = [t.id, t.title, t.content, t.category, t.region, t.note, ...(t.tags || [])].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
       }
       return true;
     });
 
-    const priorityRank = { high: 3, medium: 2, normal: 1 };
+    const rank = { high: 3, medium: 2, normal: 1 };
     list.sort((a, b) => {
-      if (state.sortBy === 'oldest') {
-        return new Date(a.publishedAt) - new Date(b.publishedAt);
-      }
+      if (state.sortBy === 'oldest') return new Date(a.publishedAt) - new Date(b.publishedAt);
       if (state.sortBy === 'priority') {
-        const diff = (priorityRank[b.priority] || 1) - (priorityRank[a.priority] || 1);
+        const diff = (rank[b.priority] || 1) - (rank[a.priority] || 1);
         return diff !== 0 ? diff : new Date(b.publishedAt) - new Date(a.publishedAt);
       }
       if (state.sortBy === 'engagement') {
-        const scoreA = (a.metrics?.likes || 0) + (a.metrics?.reposts || 0) * 2;
-        const scoreB = (b.metrics?.likes || 0) + (b.metrics?.reposts || 0) * 2;
-        return scoreB - scoreA;
+        return ((b.metrics?.likes || 0) + (b.metrics?.reposts || 0) * 2) - ((a.metrics?.likes || 0) + (a.metrics?.reposts || 0) * 2);
       }
       return new Date(b.publishedAt) - new Date(a.publishedAt);
     });
@@ -268,249 +258,240 @@
     return list;
   }
 
-  function renderMetrics() {
+  function renderRail() {
     const total = state.tweets.length;
     const high = state.tweets.filter(t => t.priority === 'high').length;
     const starred = state.tweets.filter(t => t.starred).length;
-    const categories = new Set(state.tweets.map(t => t.category)).size;
 
-    els.metricTotal.textContent = String(total).padStart(2, '0');
-    els.metricHigh.textContent = String(high).padStart(2, '0');
-    els.metricStarred.textContent = String(starred).padStart(2, '0');
-    els.metricCategories.textContent = String(categories).padStart(2, '0');
-  }
+    els.telTotal.textContent = String(total).padStart(2, '0');
+    els.telHigh.textContent = String(high).padStart(2, '0');
+    els.telStarred.textContent = String(starred).padStart(2, '0');
 
-  function renderFilters() {
-    const categories = ['全部', ...Array.from(new Set(state.tweets.map(t => t.category)))];
-    if (!categories.includes(state.category)) state.category = '全部';
+    const categories = Array.from(new Set(state.tweets.map(t => t.category)));
+    const items = [
+      { key: '全部信号', label: '全部信号', count: total, star: false },
+      { key: '__STARRED__', label: '★ 星标收藏', count: starred, star: true },
+      ...categories.map(cat => ({
+        key: cat,
+        label: cat,
+        count: state.tweets.filter(t => t.category === cat).length,
+        star: false
+      }))
+    ];
 
-    els.categoryStrip.innerHTML = categories.map(cat => {
-      const count = cat === '全部' ? state.tweets.length : state.tweets.filter(t => t.category === cat).length;
-      const active = cat === state.category ? 'active' : '';
-      return `<button type="button" class="cat-chip ${active}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)} (${count})</button>`;
-    }).join('');
+    if (!items.some(i => i.key === state.channel)) {
+      state.channel = '全部信号';
+    }
+
+    els.channelList.innerHTML = items.map(item => `
+      <button
+        type="button"
+        class="channel-btn ${item.star ? 'star-channel' : ''} ${state.channel === item.key ? 'active' : ''}"
+        data-channel="${esc(item.key)}"
+      >
+        <span>${esc(item.label)}</span>
+        <span class="channel-count">${String(item.count).padStart(2, '0')}</span>
+      </button>
+    `).join('');
+
+    const channelDisplay = state.channel === '__STARRED__' ? '★ 星标收藏' : state.channel;
+    els.activeChannelLabel.textContent = `CHANNEL: ${channelDisplay}`;
 
     const regions = ['全部地区', ...Array.from(new Set(state.tweets.map(t => t.region).filter(Boolean)))];
-    const currentRegion = regions.includes(state.region) ? state.region : '全部地区';
-    state.region = currentRegion;
-    els.regionSelect.innerHTML = regions.map(r => `<option value="${escapeHtml(r)}" ${r === currentRegion ? 'selected' : ''}>${escapeHtml(r)}</option>`).join('');
-
-    els.starFilterBtn.classList.toggle('active', state.starredOnly);
-    els.viewGridBtn.classList.toggle('active', state.viewMode === 'grid');
-    els.viewTimelineBtn.classList.toggle('active', state.viewMode === 'timeline');
-    els.feedContainer.classList.toggle('timeline-mode', state.viewMode === 'timeline');
+    if (!regions.includes(state.region)) state.region = '全部地区';
+    els.regionSelect.innerHTML = regions.map(r => `<option value="${esc(r)}" ${r === state.region ? 'selected' : ''}>${esc(r)}</option>`).join('');
   }
 
-  function renderFeed() {
+  function renderStageAndWire() {
     const filtered = getFilteredTweets();
+    els.wireCountLabel.textContent = `${filtered.length} 条信号`;
 
     if (!filtered.length) {
-      els.feedContainer.innerHTML = `
-        <div class="empty-state">
-          <p style="margin:0 0 8px; font-family:var(--font-mono); color:var(--cyber-cyan);">[ NO MATCHING SIGNALS ]</p>
-          <p style="margin:0; font-size:13px;">当前检索条件下没有匹配的推文归档，可清空筛选条件或点击右上角「收录推文」。</p>
+      els.dispatchStage.innerHTML = `
+        <div class="empty-wire">
+          [ NO SIGNAL LOCKED ] — 当前筛选条件下没有可展示的推文，请切换左侧频道或清空搜索词。
         </div>
+      `;
+      els.wireList.innerHTML = `
+        <div class="empty-wire">电报流为空</div>
       `;
       return;
     }
 
-    if (!state.selectedId || !filtered.some(t => t.id === state.selectedId)) {
+    let activeIdx = filtered.findIndex(t => t.id === state.selectedId);
+    if (activeIdx === -1) {
+      activeIdx = 0;
       state.selectedId = filtered[0].id;
     }
 
-    els.feedContainer.innerHTML = filtered.map(t => {
-      const selectedClass = t.id === state.selectedId ? 'selected' : '';
-      const priorityBadge = t.priority === 'high' ? '<span class="badge-priority-high">HIGH</span>' : '';
-      const tagsHtml = (t.tags || []).slice(0, 4).map(tag => `<span class="hash-tag">#${escapeHtml(tag)}</span>`).join('');
+    const item = filtered[activeIdx];
+    const indexStr = String(activeIdx + 1).padStart(2, '0');
+    const priorityClass = item.priority === 'high' ? 'high' : item.priority === 'medium' ? 'medium' : '';
+    const priorityLabel = { high: 'HIGH', medium: 'MID', normal: 'NORM' }[item.priority] || 'NORM';
 
-      return `
-        <article class="intel-card ${selectedClass}" data-id="${escapeHtml(t.id)}" data-priority="${escapeHtml(t.priority || 'normal')}">
-          <div class="intel-card-top">
-            <div class="intel-meta-left">
-              <span class="badge-cat">${escapeHtml(t.category)}</span>
-              <span class="badge-region">${escapeHtml(t.region || '未分区')}</span>
-              ${priorityBadge}
-            </div>
-            <button
-              type="button"
-              class="star-btn ${t.starred ? 'starred' : ''}"
-              data-star-id="${escapeHtml(t.id)}"
-              aria-label="收藏该推文"
-              title="${t.starred ? '取消收藏' : '加入收藏'}"
-            >${t.starred ? '★' : '☆'}</button>
+    els.dispatchStage.innerHTML = `
+      <div class="stage-grid">
+        <div class="stage-index-col">
+          <div class="big-index">${indexStr}</div>
+          <div class="stage-priority-tag ${priorityClass}">${priorityLabel}</div>
+          <div class="stage-nav-arrows">
+            <button type="button" class="arrow-btn" id="prev-signal-btn" title="上一条 (←)">←</button>
+            <button type="button" class="arrow-btn" id="next-signal-btn" title="下一条 (→)">→</button>
+          </div>
+        </div>
+
+        <article class="stage-article">
+          <div class="stage-kicker">
+            <span class="kicker-cat">${esc(item.category)}</span>
+            <span class="kicker-region">${esc(item.region || '未分区')}</span>
+            <span>${esc(item.id)}</span>
+            <span>${esc(fmtDate(item.publishedAt))}</span>
+            ${item.mediaCount ? `<span>MEDIA ×${item.mediaCount}</span>` : ''}
           </div>
 
-          <h2 class="intel-title">${escapeHtml(t.title)}</h2>
-          <p class="intel-excerpt">${escapeHtml(t.content)}</p>
+          <h2 class="stage-headline">${esc(item.title)}</h2>
+          <p class="stage-body">${esc(item.content)}</p>
 
-          <div class="intel-tags">${tagsHtml}</div>
+          <div class="stage-tags">
+            ${(item.tags || []).map(tag => `<span class="wire-tag">#${esc(tag)}</span>`).join('')}
+          </div>
 
-          <div class="intel-footer">
-            <span>${escapeHtml(formatDate(t.publishedAt))}</span>
-            <div class="intel-metrics">
-              <span>RT ${formatNumber(t.metrics?.reposts)}</span>
-              <span>LIKE ${formatNumber(t.metrics?.likes)}</span>
-              ${t.mediaCount ? `<span>MEDIA ${t.mediaCount}</span>` : ''}
-            </div>
+          <div class="stage-toolbar">
+            <button type="button" class="btn ${item.starred ? 'btn-phosphor' : ''}" id="stage-star-btn">
+              ${item.starred ? '★ 已收藏' : '☆ 加入收藏'}
+            </button>
+            <button type="button" class="btn" id="stage-copy-md-btn">复制 Markdown</button>
+            <button type="button" class="btn btn-danger" id="stage-delete-btn">删除条目</button>
+            <a class="stage-link" href="${esc(item.sourceUrl || 'https://x.com/whyyoutouzhele')}" target="_blank" rel="noopener noreferrer">
+              ↗ 打开 X 原推文
+            </a>
           </div>
         </article>
-      `;
-    }).join('');
-  }
 
-  function renderInspector() {
-    const item = state.tweets.find(t => t.id === state.selectedId);
-    if (!item) {
-      els.inspectorContent.innerHTML = `<p style="color:var(--text-muted); font-size:13px;">点击左侧任意一条推文查看完整归档详情与批注。</p>`;
-      return;
-    }
+        <div class="stage-side">
+          <div class="mini-metrics">
+            <div><span>REPLIES</span><strong>${fmtNum(item.metrics?.replies)}</strong></div>
+            <div><span>REPOSTS</span><strong>${fmtNum(item.metrics?.reposts)}</strong></div>
+            <div><span>LIKES</span><strong>${fmtNum(item.metrics?.likes)}</strong></div>
+          </div>
 
-    const priorityText = { high: '高优先级', medium: '中优先级', normal: '常规归档' }[item.priority] || '常规归档';
-    const tagsHtml = (item.tags || []).map(tag => `<span class="hash-tag">#${escapeHtml(tag)}</span>`).join('');
+          <div>
+            <label class="field-label" for="stage-note-input">ANALYST NOTE // 个人批注</label>
+            <textarea id="stage-note-input" class="textarea-box" placeholder="记录事件脉络、核实情况或本地索引...">${esc(item.note || '')}</textarea>
+          </div>
 
-    els.inspectorContent.innerHTML = `
-      <div class="inspector-id">ID // ${escapeHtml(item.id)} ${item.isDemo ? '· DEMO' : '· ARCHIVED'}</div>
-      <h3 class="inspector-title">${escapeHtml(item.title)}</h3>
-
-      <div class="inspector-meta-grid">
-        <div class="inspector-meta-item">
-          <span>SOURCE HANDLE</span>
-          <strong>${escapeHtml(item.handle || '@whyyoutouzhele')}</strong>
+          <button type="button" class="btn btn-phosphor" id="stage-save-note-btn">保存批注至本地</button>
         </div>
-        <div class="inspector-meta-item">
-          <span>TIMESTAMP</span>
-          <strong>${escapeHtml(formatDate(item.publishedAt))}</strong>
-        </div>
-        <div class="inspector-meta-item">
-          <span>CATEGORY / REGION</span>
-          <strong>${escapeHtml(item.category)} · ${escapeHtml(item.region || '未分区')}</strong>
-        </div>
-        <div class="inspector-meta-item">
-          <span>PRIORITY / MEDIA</span>
-          <strong>${priorityText} · ${item.mediaCount || 0} 附件</strong>
-        </div>
-      </div>
-
-      <p class="inspector-body">${escapeHtml(item.content)}</p>
-
-      <div class="intel-tags">${tagsHtml}</div>
-
-      <a class="source-link" href="${escapeHtml(item.sourceUrl || 'https://x.com/whyyoutouzhele')}" target="_blank" rel="noopener noreferrer">
-        ↗ 访问原推文 / X 主页
-      </a>
-
-      <div class="note-section">
-        <label class="field-label" for="inspector-note">个人情报批注（自动保存在本地）</label>
-        <textarea id="inspector-note" class="field-textarea" placeholder="记录事件背景、核实情况或关联线索...">${escapeHtml(item.note || '')}</textarea>
-      </div>
-
-      <div class="inspector-actions">
-        <button type="button" class="btn btn-primary" id="save-note-btn">保存批注</button>
-        <button type="button" class="btn" id="copy-md-btn">复制 Markdown</button>
-        <button type="button" class="btn btn-danger" id="delete-item-btn">删除条目</button>
       </div>
     `;
 
-    document.getElementById('save-note-btn').addEventListener('click', () => {
-      const val = document.getElementById('inspector-note').value;
-      item.note = val;
+    document.getElementById('prev-signal-btn').addEventListener('click', () => stepSelection(-1));
+    document.getElementById('next-signal-btn').addEventListener('click', () => stepSelection(1));
+
+    document.getElementById('stage-star-btn').addEventListener('click', () => {
+      item.starred = !item.starred;
       saveState();
-      showToast('情报批注已保存至本地存储');
+      renderAll();
+      showToast(item.starred ? '已加入星标收藏' : '已取消收藏');
     });
 
-    document.getElementById('copy-md-btn').addEventListener('click', async () => {
+    document.getElementById('stage-save-note-btn').addEventListener('click', () => {
+      item.note = document.getElementById('stage-note-input').value;
+      saveState();
+      showToast('批注已写入本地存储');
+    });
+
+    document.getElementById('stage-copy-md-btn').addEventListener('click', async () => {
       const md = [
         `### ${item.title}`,
-        `- **来源**: ${item.author || '李老师不是你老师'} (${item.handle || '@whyyoutouzhele'})`,
-        `- **时间**: ${formatDate(item.publishedAt)}`,
-        `- **分类 / 地区**: ${item.category} / ${item.region || '未分区'}`,
-        `- **标签**: ${(item.tags || []).map(t => `#${t}`).join(' ')}`,
-        `- **原链**: ${item.sourceUrl || 'https://x.com/whyyoutouzhele'}`,
+        `- **来源**：${item.author || '李老师不是你老师'} (${item.handle || '@whyyoutouzhele'})`,
+        `- **时间**：${fmtDate(item.publishedAt)}`,
+        `- **频道 / 地区**：${item.category} / ${item.region || '未分区'}`,
+        `- **标签**：${(item.tags || []).map(t => `#${t}`).join(' ')}`,
+        `- **原链**：${item.sourceUrl || 'https://x.com/whyyoutouzhele'}`,
         '',
         item.content,
         item.note ? `\n> 批注：${item.note}` : ''
       ].join('\n');
-
       try {
         await navigator.clipboard.writeText(md);
-        showToast('已复制 Markdown 归档文本');
+        showToast('已复制 Markdown 归档');
       } catch {
         showToast('剪贴板受限，请手动复制');
       }
     });
 
-    document.getElementById('delete-item-btn').addEventListener('click', () => {
+    document.getElementById('stage-delete-btn').addEventListener('click', () => {
       state.tweets = state.tweets.filter(t => t.id !== item.id);
       state.selectedId = null;
       saveState();
-      els.inspectorPanel.classList.remove('mobile-open');
       renderAll();
-      showToast(`已移除条目 ${item.id}`);
+      showToast(`已移除 ${item.id}`);
     });
+
+    // High-density wire rows
+    els.wireList.innerHTML = filtered.map((t, idx) => `
+      <div class="wire-row ${t.id === state.selectedId ? 'active' : ''}" data-id="${esc(t.id)}" data-priority="${esc(t.priority || 'normal')}">
+        <div class="row-idx">${String(idx + 1).padStart(2, '0')}</div>
+        <div class="row-time">${esc(fmtShortDate(t.publishedAt))}</div>
+        <div class="row-cat">${esc(t.category)}</div>
+        <div class="row-main">
+          <div class="row-headline">${esc(t.title)}</div>
+          <div class="row-sub">${esc(t.region || '全国')} · ${esc(t.content)}</div>
+        </div>
+        <div class="row-metrics">RT ${fmtNum(t.metrics?.reposts)} · ❤ ${fmtNum(t.metrics?.likes)}</div>
+        <button type="button" class="row-star ${t.starred ? 'starred' : ''}" data-star-id="${esc(t.id)}" title="收藏">${t.starred ? '★' : '☆'}</button>
+      </div>
+    `).join('');
+  }
+
+  function stepSelection(delta) {
+    const filtered = getFilteredTweets();
+    if (!filtered.length) return;
+    const idx = filtered.findIndex(t => t.id === state.selectedId);
+    const nextIdx = (idx + delta + filtered.length) % filtered.length;
+    state.selectedId = filtered[nextIdx].id;
+    renderStageAndWire();
   }
 
   function renderAll() {
-    renderMetrics();
-    renderFilters();
-    renderFeed();
-    renderInspector();
+    renderRail();
+    renderStageAndWire();
   }
 
-  function openAddModal() {
+  function openModal() {
     els.addModal.classList.add('open');
     document.getElementById('input-title').focus();
   }
 
-  function closeAddModal() {
+  function closeModal() {
     els.addModal.classList.remove('open');
   }
 
   function bindEvents() {
+    els.channelList.addEventListener('click', e => {
+      const btn = e.target.closest('[data-channel]');
+      if (!btn) return;
+      state.channel = btn.dataset.channel;
+      renderAll();
+    });
+
     els.searchInput.addEventListener('input', e => {
       state.search = e.target.value;
-      renderFeed();
-      renderInspector();
+      renderStageAndWire();
     });
 
     els.regionSelect.addEventListener('change', e => {
       state.region = e.target.value;
-      renderFeed();
-      renderInspector();
+      renderStageAndWire();
     });
 
     els.sortSelect.addEventListener('change', e => {
       state.sortBy = e.target.value;
-      renderFeed();
-      renderInspector();
+      renderStageAndWire();
     });
 
-    els.categoryStrip.addEventListener('click', e => {
-      const btn = e.target.closest('[data-cat]');
-      if (!btn) return;
-      state.category = btn.dataset.cat;
-      renderFilters();
-      renderFeed();
-      renderInspector();
-    });
-
-    els.starFilterBtn.addEventListener('click', () => {
-      state.starredOnly = !state.starredOnly;
-      renderFilters();
-      renderFeed();
-      renderInspector();
-    });
-
-    els.viewGridBtn.addEventListener('click', () => {
-      state.viewMode = 'grid';
-      renderFilters();
-    });
-
-    els.viewTimelineBtn.addEventListener('click', () => {
-      state.viewMode = 'timeline';
-      renderFilters();
-    });
-
-    els.feedContainer.addEventListener('click', e => {
+    els.wireList.addEventListener('click', e => {
       const starBtn = e.target.closest('[data-star-id]');
       if (starBtn) {
         e.stopPropagation();
@@ -519,73 +500,61 @@
           target.starred = !target.starred;
           saveState();
           renderAll();
-          showToast(target.starred ? '已加入重点收藏' : '已取消收藏');
+          showToast(target.starred ? '已加入星标收藏' : '已取消收藏');
         }
         return;
       }
 
-      const card = e.target.closest('.intel-card');
-      if (!card) return;
-      state.selectedId = card.dataset.id;
-      renderFeed();
-      renderInspector();
-      if (window.innerWidth <= 1080) {
-        els.inspectorPanel.classList.add('mobile-open');
-      }
+      const row = e.target.closest('.wire-row');
+      if (!row) return;
+      state.selectedId = row.dataset.id;
+      renderStageAndWire();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    els.inspectorCloseMobile.addEventListener('click', () => {
-      els.inspectorPanel.classList.remove('mobile-open');
-    });
-
-    els.openAddModalBtn.addEventListener('click', openAddModal);
-    els.closeAddModalBtn.addEventListener('click', closeAddModal);
-    els.cancelAddBtn.addEventListener('click', closeAddModal);
+    els.openAddModalBtn.addEventListener('click', openModal);
+    els.closeAddModalBtn.addEventListener('click', closeModal);
+    els.cancelAddBtn.addEventListener('click', closeModal);
     els.addModal.addEventListener('click', e => {
-      if (e.target === els.addModal) closeAddModal();
+      if (e.target === els.addModal) closeModal();
     });
 
     els.addForm.addEventListener('submit', e => {
       e.preventDefault();
       const title = document.getElementById('input-title').value.trim();
       const content = document.getElementById('input-content').value.trim();
-      const category = document.getElementById('input-category').value;
-      const region = document.getElementById('input-region').value.trim() || '全国';
-      const priority = document.getElementById('input-priority').value;
-      const sourceUrl = document.getElementById('input-url').value.trim() || 'https://x.com/whyyoutouzhele';
-      const tagsRaw = document.getElementById('input-tags').value.trim();
-      const tags = tagsRaw ? tagsRaw.split(/[,，\s]+/).filter(Boolean) : ['手动收录'];
-
       if (!title || !content) return;
 
       const now = new Date();
-      const id = `ARC-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(now.getTime()).slice(-4)}`;
-      const entry = {
+      const id = `WIRE-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(now.getTime()).slice(-4)}`;
+      const tagsRaw = document.getElementById('input-tags').value.trim();
+
+      state.tweets.unshift({
         id,
         handle: '@whyyoutouzhele',
         author: '李老师不是你老师',
         publishedAt: now.toISOString(),
-        category,
-        region,
-        priority,
+        category: document.getElementById('input-category').value,
+        region: document.getElementById('input-region').value.trim() || '全国',
+        priority: document.getElementById('input-priority').value,
         isDemo: false,
         title,
         content,
-        tags,
+        tags: tagsRaw ? tagsRaw.split(/[,，\s]+/).filter(Boolean) : ['手动收录'],
         mediaCount: 0,
         metrics: { replies: 0, reposts: 0, likes: 0 },
-        sourceUrl,
+        sourceUrl: document.getElementById('input-url').value.trim() || 'https://x.com/whyyoutouzhele',
         starred: false,
         note: ''
-      };
+      });
 
-      state.tweets.unshift(entry);
+      state.channel = '全部信号';
       state.selectedId = id;
       saveState();
       els.addForm.reset();
-      closeAddModal();
+      closeModal();
       renderAll();
-      showToast(`已收录新推文 ${id}`);
+      showToast(`已收录新信号 ${id}`);
     });
 
     els.exportBtn.addEventListener('click', () => {
@@ -598,56 +567,53 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `whyyoutouzhele-archive-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `kairos-wire-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('已导出 JSON 归档文件');
+      showToast('已导出 JSON 备份');
     });
 
-    els.importTriggerBtn.addEventListener('click', () => {
-      els.importInput.click();
-    });
+    els.importTriggerBtn.addEventListener('click', () => els.importInput.click());
 
     els.importInput.addEventListener('change', async e => {
       const file = e.target.files?.[0];
       if (!file) return;
       try {
-        const text = await file.text();
-        const data = JSON.parse(text);
-        const incoming = Array.isArray(data) ? data : data.tweets;
-        if (!Array.isArray(incoming)) throw new Error('invalid');
+        const data = JSON.parse(await file.text());
+        const arr = Array.isArray(data) ? data : data.tweets;
+        if (!Array.isArray(arr)) throw new Error('invalid');
 
         const existingIds = new Set(state.tweets.map(t => t.id));
         let added = 0;
-        incoming.forEach((item, idx) => {
-          const id = item.id || `IMP-${Date.now()}-${idx}`;
+        arr.forEach((x, idx) => {
+          const id = x.id || `IMP-${Date.now()}-${idx}`;
           if (existingIds.has(id)) return;
           state.tweets.unshift({
             id,
-            handle: item.handle || '@whyyoutouzhele',
-            author: item.author || '李老师不是你老师',
-            publishedAt: item.publishedAt || new Date().toISOString(),
-            category: item.category || '社会民生',
-            region: item.region || '全国',
-            priority: item.priority || 'normal',
-            isDemo: Boolean(item.isDemo),
-            title: item.title || (item.content ? item.content.slice(0, 32) : '未命名推文'),
-            content: item.content || '',
-            tags: Array.isArray(item.tags) ? item.tags : ['导入归档'],
-            mediaCount: Number(item.mediaCount || 0),
-            metrics: item.metrics || { replies: 0, reposts: 0, likes: 0 },
-            sourceUrl: item.sourceUrl || 'https://x.com/whyyoutouzhele',
-            starred: Boolean(item.starred),
-            note: item.note || ''
+            handle: x.handle || '@whyyoutouzhele',
+            author: x.author || '李老师不是你老师',
+            publishedAt: x.publishedAt || new Date().toISOString(),
+            category: x.category || '社会民生',
+            region: x.region || '全国',
+            priority: x.priority || 'normal',
+            isDemo: Boolean(x.isDemo),
+            title: x.title || (x.content ? x.content.slice(0, 32) : '未命名推文'),
+            content: x.content || '',
+            tags: Array.isArray(x.tags) ? x.tags : ['导入归档'],
+            mediaCount: Number(x.mediaCount || 0),
+            metrics: x.metrics || { replies: 0, reposts: 0, likes: 0 },
+            sourceUrl: x.sourceUrl || 'https://x.com/whyyoutouzhele',
+            starred: Boolean(x.starred),
+            note: x.note || ''
           });
           added += 1;
         });
 
         saveState();
         renderAll();
-        showToast(`导入完成：新增 ${added} 条归档`);
+        showToast(`导入成功：新增 ${added} 条信号`);
       } catch {
-        showToast('JSON 格式解析失败，请检查文件结构');
+        showToast('JSON 格式解析失败');
       } finally {
         e.target.value = '';
       }
@@ -656,35 +622,36 @@
     els.resetDataBtn.addEventListener('click', () => {
       localStorage.removeItem(STORAGE_KEY);
       state.tweets = FALLBACK_TWEETS.map(item => ({ ...item, tags: [...item.tags], metrics: { ...item.metrics } }));
-      state.selectedId = state.tweets[0]?.id || null;
-      state.search = '';
-      state.category = '全部';
+      state.channel = '全部信号';
       state.region = '全部地区';
-      state.starredOnly = false;
+      state.search = '';
+      state.selectedId = state.tweets[0]?.id || null;
       els.searchInput.value = '';
       saveState();
       renderAll();
-      showToast('已重置为示例归档数据');
+      showToast('已恢复内置示例数据');
     });
 
     document.addEventListener('keydown', e => {
-      if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+      const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
+      if (e.key === '/' && !typing) {
         e.preventDefault();
         els.searchInput.focus();
       } else if (e.key === 'Escape') {
-        closeAddModal();
-        els.inspectorPanel.classList.remove('mobile-open');
+        closeModal();
+      } else if (!typing && !els.addModal.classList.contains('open')) {
+        if (e.key === 'ArrowLeft') stepSelection(-1);
+        if (e.key === 'ArrowRight') stepSelection(1);
       }
     });
   }
 
   function startClock() {
-    const update = () => {
-      const now = new Date();
-      els.clock.textContent = now.toLocaleString('zh-CN', { hour12: false });
+    const tick = () => {
+      els.clock.textContent = new Date().toLocaleString('zh-CN', { hour12: false });
     };
-    update();
-    setInterval(update, 1000);
+    tick();
+    setInterval(tick, 1000);
   }
 
   async function init() {
